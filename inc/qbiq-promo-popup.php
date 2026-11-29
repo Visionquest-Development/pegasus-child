@@ -4,7 +4,7 @@
  *
  * Works on the Pegasus child theme and as a drop-in for the live Divi child
  * theme. No Pegasus, CMB2, Bootstrap, or jQuery dependency. Front-end copy
- * falls back to the hardcoded Black Friday defaults (code: TOMBRADY) when
+ * falls back to the hardcoded Cyber Monday defaults (code: PEYTONMANNING) when
  * no saved meta exists. Layout and typography follow the flyer text
  * (no background photograph).
  *
@@ -48,14 +48,14 @@ if ( ! function_exists( 'qbiq_promo_is_enabled' ) ) {
 if ( ! function_exists( 'qbiq_promo_defaults' ) ) {
 	function qbiq_promo_defaults() {
 		$defaults = array(
-			'heading'        => 'BLACK FRIDAY',
-			'offer'          => '25% OFF ALL QBIQ PRODUCTS & QBIQ TRAINING CAMP',
+			'heading'        => 'CYBER MONDAY',
+			'offer'          => '20% OFF ALL QBIQ PRODUCTS & QBIQ TRAINING CAMP',
 			'products_label' => 'QBIQ PRODUCTS',
 			'products_url'   => 'https://qbiqsystem.com',
 			'camp_label'     => 'QBIQ TRAINING CAMP',
 			'camp_url'       => 'https://qbiqcamp.com',
 			'code_label'     => 'DISCOUNT CODE',
-			'code'           => 'TOMBRADY',
+			'code'           => 'PEYTONMANNING',
 			'modal_title'    => 'Special Offer',
 		);
 		return apply_filters( 'qbiq_promo_defaults', $defaults );
@@ -370,13 +370,15 @@ if ( ! function_exists( 'qbiq_render_black_friday_promo' ) ) {
 		}
 
 		if ( $offer ) {
-			$default_offer = '25% OFF ALL QBIQ PRODUCTS & QBIQ TRAINING CAMP';
 			echo '<div class="qbiq-promo-offer">';
-			if ( 0 === strcasecmp( trim( $offer ), $default_offer ) ) {
-				echo '<div class="qbiq-promo-offer-line"><span class="qbiq-promo-accent">25%</span> OFF ALL</div>';
+			$offer_trim = trim( $offer );
+			if ( preg_match( '/^(\d+%)\s+OFF ALL\s+QBIQ PRODUCTS\s+&\s+QBIQ\s+TRAINING CAMP$/i', $offer_trim, $m ) ) {
+				echo '<div class="qbiq-promo-offer-line"><span class="qbiq-promo-accent">' . esc_html( strtoupper( $m[1] ) ) . '</span> OFF ALL</div>';
 				echo '<div class="qbiq-promo-offer-line">QBIQ PRODUCTS</div>';
 				echo '<div class="qbiq-promo-offer-line">&amp; QBIQ</div>';
 				echo '<div class="qbiq-promo-offer-line">TRAINING CAMP</div>';
+			} elseif ( preg_match( '/^(\d+%)(\s+.*)$/s', $offer_trim, $m ) ) {
+				echo '<span class="qbiq-promo-accent">' . esc_html( $m[1] ) . '</span>' . esc_html( $m[2] );
 			} else {
 				echo esc_html( $offer );
 			}
@@ -483,7 +485,7 @@ if ( ! function_exists( 'qbiq_promo_render_modal' ) ) {
 		</div>
 		<script>
 		(function() {
-			var HIDE_KEY = 'qbiqBfPromoHiddenUntil';
+			var HIDE_KEY = 'qbiqCyberPromoHiddenUntil';
 			var nowSec = Math.floor(Date.now() / 1000);
 			try {
 				var until = JSON.parse(localStorage.getItem(HIDE_KEY));
