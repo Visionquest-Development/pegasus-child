@@ -1,29 +1,12 @@
-/* QBIQ homepage promo popup — flyer typography (text only, no photograph).
+/* QBIQ homepage promo popup — self-contained styles (no Bootstrap).
    Prefix: qbiq-promo- to avoid clashes with Divi and Bootstrap.
-   z-index sits above Divi's header (often ~99999). */
+   z-index is set above Divi's header (often ~99999).
+   Background image and further visual polish will be handled later. */
 
-@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Montserrat:wght@700;800;900&display=swap');
-
-:root {
-	--qbiq-promo-orange: #F7941D;
-	--qbiq-promo-white: #ffffff;
-	--qbiq-promo-black: #000000;
-}
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@800;900&family=Inter:wght@600;700;900&display=swap');
 
 body.qbiq-promo-scroll-lock {
 	overflow: hidden;
-}
-
-.qbiq-promo-sr-only {
-	position: absolute;
-	width: 1px;
-	height: 1px;
-	padding: 0;
-	margin: -1px;
-	overflow: hidden;
-	clip: rect(0, 0, 0, 0);
-	white-space: nowrap;
-	border: 0;
 }
 
 .qbiq-promo-modal {
@@ -31,7 +14,7 @@ body.qbiq-promo-scroll-lock {
 	position: fixed;
 	inset: 0;
 	z-index: 2000000;
-	font-family: "Montserrat", "Archivo Black", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+	font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 .qbiq-promo-modal.qbiq-promo-is-open {
@@ -42,7 +25,7 @@ body.qbiq-promo-scroll-lock {
 	position: absolute;
 	inset: 0;
 	background: #000;
-	opacity: 0.72;
+	opacity: 0.65;
 }
 
 .qbiq-promo-dialog {
@@ -52,44 +35,53 @@ body.qbiq-promo-scroll-lock {
 	align-items: center;
 	justify-content: center;
 	min-height: 100%;
-	padding: 1rem;
+	padding: 1.25rem;
 	box-sizing: border-box;
 }
 
 .qbiq-promo-content {
-	position: relative;
 	width: 100%;
-	max-width: 520px;
-	background: linear-gradient(180deg, #111111 0%, #000000 40%, #000000 100%);
-	color: var(--qbiq-promo-white);
-	border: 0;
-	border-radius: 0;
-	box-shadow: 0 16px 48px rgba(0, 0, 0, 0.6);
+	max-width: 720px;
+	background: #000;
+	color: #fff;
+	border: 4px solid #FF8200;
+	border-radius: 0.75rem;
+	box-shadow: 0 16px 48px rgba(0, 0, 0, 0.55);
 	overflow: hidden;
 }
 
 .qbiq-promo-header {
-	position: absolute;
-	top: 0;
-	right: 0;
-	z-index: 2;
-	padding: 0.35rem 0.4rem 0 0;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.85rem 1.1rem;
+	background: #000;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.qbiq-promo-title {
+	margin: 0;
+	font-size: 1.15rem;
+	font-weight: 700;
+	color: #fff;
+	line-height: 1.2;
 }
 
 .qbiq-promo-close {
 	appearance: none;
 	background: transparent;
 	border: 0;
-	color: var(--qbiq-promo-white);
-	font-size: 2rem;
+	color: #fff;
+	font-size: 1.75rem;
 	line-height: 1;
 	cursor: pointer;
-	padding: 0.2rem 0.55rem;
+	padding: 0 0.25rem;
 }
 
 .qbiq-promo-close:hover,
 .qbiq-promo-close:focus {
-	color: var(--qbiq-promo-orange);
+	color: #FF8200;
 	outline: none;
 }
 
@@ -98,11 +90,10 @@ body.qbiq-promo-scroll-lock {
 }
 
 .qbiq-promo-hero {
-	background: transparent;
-	color: var(--qbiq-promo-white);
+	background: #000;
+	color: #fff;
 	text-align: center;
-	text-transform: uppercase;
-	padding: 2rem 1.25rem 1.75rem;
+	padding: 2.25rem 1.25rem 1.5rem;
 }
 
 .qbiq-promo-logo,
@@ -112,91 +103,69 @@ body.qbiq-promo-scroll-lock {
 .qbiq-promo-hero svg {
 	max-width: 180px;
 	height: auto;
-	margin: 0 auto 1.15rem;
+	margin: 0 auto 1rem;
 	display: block;
+}
+
+.qbiq-promo-gradient {
+	--grad-start: #F5A33C;
+	--grad-end: #F0D6A0;
+	background: linear-gradient(180deg, var(--grad-start), var(--grad-end));
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	font-weight: 900;
+	line-height: 1;
+	letter-spacing: 0.5px;
+	text-transform: uppercase;
 }
 
 .qbiq-promo-heading {
-	margin: 0 0 1.1rem;
-	color: var(--qbiq-promo-orange);
-	font-family: "Archivo Black", "Montserrat", system-ui, sans-serif;
-	font-weight: 400;
-	font-size: clamp(3.1rem, 14vw, 5.6rem);
-	line-height: 0.86;
-	letter-spacing: 0.06em;
+	font-size: clamp(3rem, 7.5vw, 5rem);
+	margin: 0.1rem 0;
+	font-family: "League Spartan", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	font-weight: 900;
 }
 
-.qbiq-promo-heading-line {
-	display: block;
+.qbiq-promo-callout {
+	margin: 1rem 0;
+	font-weight: 900;
+	font-size: clamp(1.1rem, 4.5vw, 1.75rem);
+	letter-spacing: 0.5px;
+	text-transform: uppercase;
 }
 
-.qbiq-promo-offer {
-	margin: 0 0 1.35rem;
-	color: var(--qbiq-promo-white);
-	font-family: "Archivo Black", "Montserrat", system-ui, sans-serif;
-	font-weight: 400;
-	font-size: clamp(1.55rem, 7.2vw, 2.55rem);
-	line-height: 0.95;
-	letter-spacing: 0.04em;
-}
-
-.qbiq-promo-offer-line {
-	display: block;
-}
-
-.qbiq-promo-accent {
-	color: var(--qbiq-promo-orange);
-}
-
-.qbiq-promo-links {
-	margin: 0 0 1.15rem;
-}
-
-.qbiq-promo-link-block {
-	margin: 0 0 0.85rem;
-}
-
-.qbiq-promo-link-label,
-.qbiq-promo-code-label {
-	color: var(--qbiq-promo-orange);
-	font-family: "Montserrat", system-ui, sans-serif;
-	font-weight: 800;
-	font-size: clamp(0.95rem, 4vw, 1.2rem);
-	letter-spacing: 0.08em;
-	line-height: 1.15;
-}
-
-.qbiq-promo-link-url,
-.qbiq-promo-code {
-	display: block;
-	color: var(--qbiq-promo-white);
-	font-family: "Montserrat", system-ui, sans-serif;
-	font-weight: 800;
-	font-size: clamp(1.15rem, 5.2vw, 1.55rem);
-	letter-spacing: 0.12em;
-	line-height: 1.2;
+.qbiq-promo-links a {
+	color: #FF8200;
 	text-decoration: none;
-	margin-top: 0.15rem;
 }
 
-a.qbiq-promo-link-url:hover,
-a.qbiq-promo-link-url:focus {
-	color: var(--qbiq-promo-white);
+.qbiq-promo-links a:hover,
+.qbiq-promo-links a:focus {
+	color: #FF8200;
 	text-decoration: underline;
 }
 
 .qbiq-promo-code-wrap {
-	margin-top: 0.35rem;
+	margin-top: 1.25rem;
+}
+
+.qbiq-promo-code-label {
+	font-size: 3rem;
+	line-height: 1;
+	margin-top: 20px;
+	font-weight: 900;
+	text-transform: uppercase;
+	display: inline-block;
 }
 
 .qbiq-promo-code {
-	font-family: "Archivo Black", "Montserrat", system-ui, sans-serif;
-	font-weight: 400;
-	font-size: clamp(1.45rem, 6.4vw, 2.1rem);
-	letter-spacing: 0.14em;
-	background: none;
-	padding: 0;
-	border: 0;
+	display: inline-block;
+	font-size: 2.5rem;
+	font-weight: 700;
+	color: #FF8200;
+	line-height: 1.2;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
 .qbiq-promo-footer {
@@ -204,7 +173,7 @@ a.qbiq-promo-link-url:focus {
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.6rem 0.85rem;
-	padding: 0.75rem 1.1rem 1.1rem;
+	padding: 0.9rem 1.1rem 1.15rem;
 	background: #000;
 	border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
@@ -212,25 +181,25 @@ a.qbiq-promo-link-url:focus {
 .qbiq-promo-btn {
 	appearance: none;
 	cursor: pointer;
-	font-family: "Montserrat", system-ui, sans-serif;
-	font-size: 0.95rem;
+	font-family: inherit;
+	font-size: 1rem;
 	font-weight: 700;
 	line-height: 1.2;
 	border-radius: 0.35rem;
 	padding: 0.55rem 1rem;
-	text-transform: none;
 }
 
 .qbiq-promo-btn-primary {
-	background: var(--qbiq-promo-orange);
-	border: 1px solid var(--qbiq-promo-orange);
+	background: #FF8200;
+	border: 1px solid #FF8200;
 	color: #000;
+	text-transform: uppercase;
 }
 
 .qbiq-promo-btn-primary:hover,
 .qbiq-promo-btn-primary:focus {
-	background: #ffae45;
-	border-color: #ffae45;
+	background: #ffa64d;
+	border-color: #ffa64d;
 }
 
 .qbiq-promo-btn-copy {
@@ -241,14 +210,14 @@ a.qbiq-promo-link-url:focus {
 
 .qbiq-promo-btn-copy:hover,
 .qbiq-promo-btn-copy:focus {
-	border-color: var(--qbiq-promo-orange);
-	color: var(--qbiq-promo-orange);
+	border-color: #FF8200;
+	color: #FF8200;
 }
 
 .qbiq-promo-btn-link {
 	background: transparent;
 	border: 0;
-	color: #ccc;
+	color: #0d6efd;
 	text-decoration: none;
 	margin-left: auto;
 	padding-left: 0;
@@ -261,23 +230,3 @@ a.qbiq-promo-link-url:focus {
 	text-decoration: underline;
 }
 
-@media (max-width: 575px) {
-	.qbiq-promo-dialog {
-		padding: 0.5rem;
-		align-items: flex-start;
-	}
-
-	.qbiq-promo-hero {
-		padding: 2.15rem 0.9rem 1.25rem;
-	}
-
-	.qbiq-promo-footer {
-		flex-direction: column;
-		align-items: stretch;
-	}
-
-	.qbiq-promo-btn-link {
-		margin-left: 0;
-		text-align: center;
-	}
-}
