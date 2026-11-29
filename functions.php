@@ -1157,57 +1157,34 @@
 			}
 
 			if ( $heading ) {
-				echo '<div class="qbiq-promo-heading">';
-				$parts = preg_split( '/\s+/', trim( $heading ) );
-				foreach ( $parts as $part ) {
-					if ( '' === $part ) {
-						continue;
-					}
-					echo '<span class="qbiq-promo-heading-line">' . esc_html( $part ) . '</span>';
-				}
-				echo '</div>';
+				echo '<div class="qbiq-title qbiq-gradient">' . esc_html( $heading ) . '</div>';
 			}
 
 			if ( $offer ) {
-				echo '<div class="qbiq-promo-offer">';
-				$offer_trim = trim( $offer );
-				if ( preg_match( '/^(\d+%)\s+OFF ALL\s+QBIQ PRODUCTS\s+&\s+QBIQ\s+TRAINING CAMP$/i', $offer_trim, $m ) ) {
-					echo '<div class="qbiq-promo-offer-line"><span class="qbiq-promo-accent">' . esc_html( strtoupper( $m[1] ) ) . '</span> OFF ALL</div>';
-					echo '<div class="qbiq-promo-offer-line">QBIQ PRODUCTS</div>';
-					echo '<div class="qbiq-promo-offer-line">&amp; QBIQ</div>';
-					echo '<div class="qbiq-promo-offer-line">TRAINING CAMP</div>';
-				} elseif ( preg_match( '/^(\d+%)(\s+.*)$/s', $offer_trim, $m ) ) {
-					echo '<span class="qbiq-promo-accent">' . esc_html( $m[1] ) . '</span>' . esc_html( $m[2] );
-				} else {
-					echo esc_html( $offer );
-				}
-				echo '</div>';
+				echo '<div class="qbiq-callout">' . esc_html( $offer ) . '</div>';
 			}
 
-			echo '<div class="qbiq-promo-links">';
+			echo '<div class="qbiq-links">';
 			if ( $products_label && $products_url ) {
-				$label = rtrim( $products_label, ':' ) . ':';
-				echo '<div class="qbiq-promo-link-block">';
-				echo '<div class="qbiq-promo-link-label">' . esc_html( $label ) . '</div>';
-				echo '<a class="qbiq-promo-link-url" href="' . esc_url( $products_url ) . '">' . esc_html( qbiq_promo_host_label( $products_url, 'QBIQSYSTEM.COM' ) ) . '</a>';
+				echo '<div class="qbiq-callout">';
+				echo esc_html( $products_label ) . ': ';
+				echo '<a href="' . esc_url( $products_url ) . '">' . esc_html( qbiq_promo_host_label( $products_url, 'QBIQSYSTEM.COM' ) ) . '</a>';
 				echo '</div>';
 			}
 			if ( $camp_label && $camp_url ) {
-				$label = rtrim( $camp_label, ':' ) . ':';
-				echo '<div class="qbiq-promo-link-block">';
-				echo '<div class="qbiq-promo-link-label">' . esc_html( $label ) . '</div>';
-				echo '<a class="qbiq-promo-link-url" href="' . esc_url( $camp_url ) . '">' . esc_html( qbiq_promo_host_label( $camp_url, 'QBIQCAMP.COM' ) ) . '</a>';
+				echo '<div class="qbiq-callout">';
+				echo esc_html( $camp_label ) . ': ';
+				echo '<a href="' . esc_url( $camp_url ) . '">' . esc_html( qbiq_promo_host_label( $camp_url, 'QBIQCAMP.COM' ) ) . '</a>';
 				echo '</div>';
 			}
 			echo '</div>';
 
 			if ( $code ) {
-				echo '<div class="qbiq-promo-code-wrap" role="status" aria-live="polite">';
+				echo '<div class="qbiq-promo mt-2" role="status" aria-live="polite">';
 				if ( $code_label ) {
-					$label = rtrim( $code_label, ':' ) . ':';
-					echo '<div class="qbiq-promo-code-label">' . esc_html( $label ) . '</div>';
+					echo '<span class="text-1">' . esc_html( $code_label ) . ': </span>';
 				}
-				echo '<code class="code-block qbiq-promo-code">' . esc_html( $code ) . '</code>';
+				echo '<code class="code-block">' . esc_html( $code ) . '</code>';
 				echo '</div>';
 			}
 		}
@@ -1247,13 +1224,13 @@
 			<div class="modal-content">
 
 			  <div class="modal-header">
-				<h2 class="modal-title fs-5 qbiq-promo-sr-only" id="homePromoLabel"><?php echo esc_html( $modal_title ); ?></h2>
+				<h2 class="modal-title fs-5" id="homePromoLabel"><?php echo esc_html( $modal_title ); ?></h2>
 				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?php echo esc_attr__( 'Close', 'textdomain' ); ?>"></button>
 			  </div>
 
 			  <div class="modal-body">
 
-				<!-- Flyer typography (text only, no photograph). -->
+				<!-- Existing popup background is left alone; flyer art will be handled later. -->
 
 				<div class="qbiq-hero">
 				  <?php get_template_part( 'templates/logo', 'header' ); ?>
