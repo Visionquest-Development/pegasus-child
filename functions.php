@@ -996,19 +996,19 @@
 	/* =============================================================================================================*/
 
 	/**
-	 * Homepage promo popup — Black Friday defaults, editable via CMB2 on the front page.
+	 * Homepage promo popup — Cyber Monday defaults, editable via CMB2 on the front page.
 	 */
 	if ( ! function_exists( 'qbiq_promo_defaults' ) ) {
 		function qbiq_promo_defaults() {
 			return array(
-				'heading'        => 'BLACK FRIDAY',
-				'offer'          => '25% OFF ALL QBIQ PRODUCTS & QBIQ TRAINING CAMP',
+				'heading'        => 'CYBER MONDAY',
+				'offer'          => '20% OFF ALL QBIQ PRODUCTS & QBIQ TRAINING CAMP',
 				'products_label' => 'QBIQ PRODUCTS',
 				'products_url'   => 'https://qbiqsystem.com',
 				'camp_label'     => 'QBIQ TRAINING CAMP',
 				'camp_url'       => 'https://qbiqcamp.com',
 				'code_label'     => 'DISCOUNT CODE',
-				'code'           => 'TOMBRADY',
+				'code'           => 'PEYTONMANNING',
 				'modal_title'    => 'Special Offer',
 			);
 		}
@@ -1169,13 +1169,15 @@
 			}
 
 			if ( $offer ) {
-				$default_offer = '25% OFF ALL QBIQ PRODUCTS & QBIQ TRAINING CAMP';
 				echo '<div class="qbiq-promo-offer">';
-				if ( 0 === strcasecmp( trim( $offer ), $default_offer ) ) {
-					echo '<div class="qbiq-promo-offer-line"><span class="qbiq-promo-accent">25%</span> OFF ALL</div>';
+				$offer_trim = trim( $offer );
+				if ( preg_match( '/^(\d+%)\s+OFF ALL\s+QBIQ PRODUCTS\s+&\s+QBIQ\s+TRAINING CAMP$/i', $offer_trim, $m ) ) {
+					echo '<div class="qbiq-promo-offer-line"><span class="qbiq-promo-accent">' . esc_html( strtoupper( $m[1] ) ) . '</span> OFF ALL</div>';
 					echo '<div class="qbiq-promo-offer-line">QBIQ PRODUCTS</div>';
 					echo '<div class="qbiq-promo-offer-line">&amp; QBIQ</div>';
 					echo '<div class="qbiq-promo-offer-line">TRAINING CAMP</div>';
+				} elseif ( preg_match( '/^(\d+%)(\s+.*)$/s', $offer_trim, $m ) ) {
+					echo '<span class="qbiq-promo-accent">' . esc_html( $m[1] ) . '</span>' . esc_html( $m[2] );
 				} else {
 					echo esc_html( $offer );
 				}
@@ -1278,7 +1280,7 @@
 
 		<script>
 		(function() {
-		  const HIDE_KEY = 'qbiqBfPromoHiddenUntil';
+		  const HIDE_KEY = 'qbiqCyberPromoHiddenUntil';
 		  const nowSec = Math.floor(Date.now() / 1000);
 		  try {
 			const until = JSON.parse(localStorage.getItem(HIDE_KEY));
