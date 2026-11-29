@@ -996,19 +996,19 @@
 	/* =============================================================================================================*/
 
 	/**
-	 * Homepage promo popup — Black Friday defaults, editable via CMB2 on the front page.
+	 * Homepage promo popup — Cyber Monday defaults, editable via CMB2 on the front page.
 	 */
 	if ( ! function_exists( 'qbiq_promo_defaults' ) ) {
 		function qbiq_promo_defaults() {
 			return array(
-				'heading'        => 'BLACK FRIDAY',
-				'offer'          => '25% OFF ALL QBIQ PRODUCTS & QBIQ TRAINING CAMP',
+				'heading'        => 'CYBER MONDAY',
+				'offer'          => '20% OFF ALL QBIQ PRODUCTS & QBIQ TRAINING CAMP',
 				'products_label' => 'QBIQ PRODUCTS',
 				'products_url'   => 'https://qbiqsystem.com',
 				'camp_label'     => 'QBIQ TRAINING CAMP',
 				'camp_url'       => 'https://qbiqcamp.com',
 				'code_label'     => 'DISCOUNT CODE',
-				'code'           => 'TOMBRADY',
+				'code'           => 'PEYTONMANNING',
 				'modal_title'    => 'Special Offer',
 			);
 		}
@@ -1257,7 +1257,7 @@
 
 		<script>
 		(function() {
-		  const HIDE_KEY = 'qbiqBfPromoHiddenUntil';
+		  const HIDE_KEY = 'qbiqCyberPromoHiddenUntil';
 		  const nowSec = Math.floor(Date.now() / 1000);
 		  try {
 			const until = JSON.parse(localStorage.getItem(HIDE_KEY));
