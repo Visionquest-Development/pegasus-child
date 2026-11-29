@@ -5,7 +5,8 @@
  * Works on the Pegasus child theme and as a drop-in for the live Divi child
  * theme. No Pegasus, CMB2, Bootstrap, or jQuery dependency. Front-end copy
  * falls back to the hardcoded Black Friday defaults (code: TOMBRADY) when
- * no saved meta exists. Background art will be handled later.
+ * no saved meta exists. Layout and typography follow the flyer text
+ * (no background photograph).
  *
  * ---------------------------------------------------------------------------
  * Divi child theme install
@@ -199,6 +200,11 @@ if ( ! function_exists( 'qbiq_promo_enqueue_assets' ) ) {
 			return;
 		}
 
+		// Safe if functions.php already enqueued this same handle.
+		if ( function_exists( 'wp_style_is' ) && wp_style_is( 'qbiq-promo', 'enqueued' ) ) {
+			return;
+		}
+
 		$css = qbiq_promo_locate_css();
 		if ( $css['url'] ) {
 			wp_enqueue_style( 'qbiq-promo', $css['url'], array(), $css['ver'] );
@@ -208,7 +214,8 @@ if ( ! function_exists( 'qbiq_promo_enqueue_assets' ) ) {
 		if ( $css['path'] ) {
 			$contents = file_get_contents( $css['path'] );
 			if ( false !== $contents ) {
-				wp_register_style( 'qbiq-promo', false, array(), $css['ver'] );
+				$ver = $css['ver'] ? $css['ver'] : (string) filemtime( $css['path'] );
+				wp_register_style( 'qbiq-promo', false, array(), $ver );
 				wp_enqueue_style( 'qbiq-promo' );
 				wp_add_inline_style( 'qbiq-promo', $contents );
 			}
@@ -351,24 +358,44 @@ if ( ! function_exists( 'qbiq_render_black_friday_promo' ) ) {
 		}
 
 		if ( $heading ) {
-			echo '<div class="qbiq-promo-heading qbiq-promo-gradient">' . esc_html( $heading ) . '</div>';
+			echo '<div class="qbiq-promo-heading">';
+			$parts = preg_split( '/\s+/', trim( $heading ) );
+			foreach ( $parts as $part ) {
+				if ( '' === $part ) {
+					continue;
+				}
+				echo '<span class="qbiq-promo-heading-line">' . esc_html( $part ) . '</span>';
+			}
+			echo '</div>';
 		}
 
 		if ( $offer ) {
-			echo '<div class="qbiq-promo-callout">' . esc_html( $offer ) . '</div>';
+			$default_offer = '25% OFF ALL QBIQ PRODUCTS & QBIQ TRAINING CAMP';
+			echo '<div class="qbiq-promo-offer">';
+			if ( 0 === strcasecmp( trim( $offer ), $default_offer ) ) {
+				echo '<div class="qbiq-promo-offer-line"><span class="qbiq-promo-accent">25%</span> OFF ALL</div>';
+				echo '<div class="qbiq-promo-offer-line">QBIQ PRODUCTS</div>';
+				echo '<div class="qbiq-promo-offer-line">&amp; QBIQ</div>';
+				echo '<div class="qbiq-promo-offer-line">TRAINING CAMP</div>';
+			} else {
+				echo esc_html( $offer );
+			}
+			echo '</div>';
 		}
 
 		echo '<div class="qbiq-promo-links">';
 		if ( $products_label && $products_url ) {
-			echo '<div class="qbiq-promo-callout">';
-			echo esc_html( $products_label ) . ': ';
-			echo '<a href="' . esc_url( $products_url ) . '">' . esc_html( qbiq_promo_host_label( $products_url, 'QBIQSYSTEM.COM' ) ) . '</a>';
+			$label = rtrim( $products_label, ':' ) . ':';
+			echo '<div class="qbiq-promo-link-block">';
+			echo '<div class="qbiq-promo-link-label">' . esc_html( $label ) . '</div>';
+			echo '<a class="qbiq-promo-link-url" href="' . esc_url( $products_url ) . '">' . esc_html( qbiq_promo_host_label( $products_url, 'QBIQSYSTEM.COM' ) ) . '</a>';
 			echo '</div>';
 		}
 		if ( $camp_label && $camp_url ) {
-			echo '<div class="qbiq-promo-callout">';
-			echo esc_html( $camp_label ) . ': ';
-			echo '<a href="' . esc_url( $camp_url ) . '">' . esc_html( qbiq_promo_host_label( $camp_url, 'QBIQCAMP.COM' ) ) . '</a>';
+			$label = rtrim( $camp_label, ':' ) . ':';
+			echo '<div class="qbiq-promo-link-block">';
+			echo '<div class="qbiq-promo-link-label">' . esc_html( $label ) . '</div>';
+			echo '<a class="qbiq-promo-link-url" href="' . esc_url( $camp_url ) . '">' . esc_html( qbiq_promo_host_label( $camp_url, 'QBIQCAMP.COM' ) ) . '</a>';
 			echo '</div>';
 		}
 		echo '</div>';
@@ -376,7 +403,8 @@ if ( ! function_exists( 'qbiq_render_black_friday_promo' ) ) {
 		if ( $code ) {
 			echo '<div class="qbiq-promo-code-wrap" role="status" aria-live="polite">';
 			if ( $code_label ) {
-				echo '<span class="qbiq-promo-code-label">' . esc_html( $code_label ) . ': </span>';
+				$label = rtrim( $code_label, ':' ) . ':';
+				echo '<div class="qbiq-promo-code-label">' . esc_html( $label ) . '</div>';
 			}
 			echo '<code class="qbiq-promo-code">' . esc_html( $code ) . '</code>';
 			echo '</div>';
@@ -424,13 +452,13 @@ if ( ! function_exists( 'qbiq_promo_render_modal' ) ) {
 		$close_label = function_exists( 'esc_attr__' ) ? esc_attr__( 'Close', 'qbiq-promo' ) : 'Close';
 
 		?>
-		<!-- QBIQ promo modal: self-contained vanilla JS. Flyer art comes later. -->
+		<!-- QBIQ promo modal: self-contained vanilla JS. Flyer typography, no photo. -->
 		<div class="qbiq-promo-modal" id="qbiq-promo-modal" role="dialog" aria-modal="true" aria-labelledby="qbiq-promo-title" aria-hidden="true">
 			<div class="qbiq-promo-backdrop" data-qbiq-promo-close="true"></div>
 			<div class="qbiq-promo-dialog" role="document">
 				<div class="qbiq-promo-content">
 					<div class="qbiq-promo-header">
-						<h2 class="qbiq-promo-title" id="qbiq-promo-title"><?php echo esc_html( $modal_title ); ?></h2>
+						<h2 class="qbiq-promo-title qbiq-promo-sr-only" id="qbiq-promo-title"><?php echo esc_html( $modal_title ); ?></h2>
 						<button type="button" class="qbiq-promo-close" data-qbiq-promo-close="true" aria-label="<?php echo $close_label; ?>">&times;</button>
 					</div>
 					<div class="qbiq-promo-body">
