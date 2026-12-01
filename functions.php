@@ -1001,7 +1001,7 @@
 	if ( ! function_exists( 'qbiq_promo_defaults' ) ) {
 		function qbiq_promo_defaults() {
 			return array(
-				'heading'        => 'CYBER MONDAY',
+				'heading'        => 'CYBER MONDAY extended through today',
 				'offer'          => '20% OFF ALL QBIQ PRODUCTS & QBIQ TRAINING CAMP',
 				'products_label' => 'QBIQ PRODUCTS',
 				'products_url'   => 'https://qbiqsystem.com',
