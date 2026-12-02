@@ -766,7 +766,9 @@
     background: #ece9e3;
     overflow: hidden;
   }
-  .hfhs-staff__img {
+  /* Scoped under __photo to out-rank Bootstrap's .img-fluid (height: auto),
+     which the thumbnail markup also carries and which loads after this sheet. */
+  .hfhs-staff__photo .hfhs-staff__img {
     position: absolute;
     inset: 0;
     width: 100%;
