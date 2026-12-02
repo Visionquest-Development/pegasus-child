@@ -1,5 +1,13 @@
 # HFHS Team Bios and Headshots (from Laura Johnson, Nov 30 2026)
 
+> **Status (Dec 1 2026): entered in the local hfhsga.test database.** All five bios below are
+> live on the Pegasus Staff entries, with headshots imported for Andrew, Jacob
+> (branded-shirt photo; the jacket alternate is in the Media Library too), and Laura.
+> A "Matt C." entry was created (menu order 4, after Andrew). Josh keeps his existing
+> branded photo, Matt shows the monogram until his headshot arrives. Still waiting on
+> Laura for the items in "Still missing" below. This is DB content only — it rides along
+> with the database when the site is migrated to live.
+
 Source: Laura's email "Re: HFHS Website - Preview Ready for Final Review Before Go-Live"
 (staff bios zip plus headshots). The About page Team grid renders the **Pegasus Staff**
 custom post type, so all of this is wp-admin content, not theme code:
