@@ -34,20 +34,6 @@
 	add_action( 'wp_enqueue_scripts', 'theme_enqueue_styles' );
 
 	/**
-	 * The parent enqueues this child style.css ('pegasus' handle) with no
-	 * version, so WP appends the core version — the URL never changes when the
-	 * theme updates and SiteGround's static cache keeps serving stale CSS.
-	 * Re-version it from this theme's Version header; bump that on CSS changes.
-	 */
-	function hfhs_version_child_stylesheet( $src, $handle ) {
-		if ( 'pegasus' === $handle ) {
-			$src = add_query_arg( 'ver', wp_get_theme()->get( 'Version' ), $src );
-		}
-		return $src;
-	}
-	add_filter( 'style_loader_src', 'hfhs_version_child_stylesheet', 10, 2 );
-
-	/**
 	* Proper way to enqueue JS
 	*/
 	function pegasus_child_bootstrap_js() {
