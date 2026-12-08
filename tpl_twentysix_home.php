@@ -22,6 +22,85 @@ if ( ! function_exists( 'vq_mountain_row' ) ) {
         echo '</div>';
     }
 }
+
+if ( ! function_exists( 'vq_hill_y' ) ) {
+    /* Smooth rolling-hill ridge height at x (sum of two sines). */
+    function vq_hill_y( $x, $l ) {
+        return $l[1] + $l[2] * sin( $x * $l[3] + $l[4] ) + $l[5] * sin( $x * $l[6] + $l[7] );
+    }
+    function vq_n( $v ) { return number_format( $v, 1, '.', '' ); }
+    /* Foreground: layered purple hills topped with grass blades and wildflowers. */
+    function vq_hills_svg() {
+        $W = 1440; $H = 210;
+        $layers = [
+            // fill, base y, amp1, freq1, phase1, amp2, freq2, phase2
+            [ '#4A2480',  70, 20, 0.0042, 0.4, 10, 0.011, 1.3 ],
+            [ '#301561', 118, 15, 0.0055, 2.0,  8, 0.014, 0.2 ],
+            [ '#1A0A38', 162, 10, 0.0060, 4.0,  6, 0.017, 2.2 ],
+        ];
+        $flower_cols = [ '#FF2D95', '#FFE14D', '#2AD4FF', '#FF8A3D' ];
+        echo '<svg viewBox="0 0 ' . $W . ' ' . $H . '" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">';
+        foreach ( $layers as $li => $l ) {
+            $pts = 'M0,' . $H;
+            for ( $x = 0; $x <= $W; $x += 12 ) { $pts .= ' L' . $x . ',' . vq_n( vq_hill_y( $x, $l ) ); }
+            $pts .= ' L' . $W . ',' . $H . ' Z';
+            echo '<path d="' . $pts . '" fill="' . $l[0] . '"/>';
+            if ( $li === 0 ) { continue; }
+            $blades = ''; $stems = ''; $heads = '';
+            $i = 0;
+            for ( $x = 4 + $li * 3; $x < $W; $x += 8 + ( ( $i * 7 ) % 7 ) ) {
+                $i++;
+                $y    = vq_hill_y( $x, $l );
+                $h    = 11 + ( ( $i * 13 ) % 17 ) + $li * 4;
+                $lean = ( ( $i * 5 ) % 7 - 3 ) * 2;
+                $blades .= 'M' . vq_n( $x - 2.2 ) . ',' . vq_n( $y + 2 ) . ' Q' . vq_n( $x + $lean * .4 ) . ',' . vq_n( $y - $h * .6 ) . ' ' . vq_n( $x + $lean ) . ',' . vq_n( $y - $h )
+                         . ' Q' . vq_n( $x + $lean * .4 + 2 ) . ',' . vq_n( $y - $h * .5 ) . ' ' . vq_n( $x + 2.4 ) . ',' . vq_n( $y + 2 ) . 'Z';
+                if ( $li === 2 && $i % 4 === 0 ) {
+                    $fh   = 24 + ( ( $i * 11 ) % 20 );
+                    $fx   = $x + $lean;
+                    $stems .= 'M' . vq_n( $x ) . ',' . vq_n( $y + 2 ) . ' Q' . vq_n( $x + $lean * .3 ) . ',' . vq_n( $y - $fh * .5 ) . ' ' . vq_n( $fx ) . ',' . vq_n( $y - $fh );
+                    $c = $flower_cols[ intdiv( $i, 4 ) % 4 ];
+                    $heads .= '<circle cx="' . vq_n( $fx ) . '" cy="' . vq_n( $y - $fh ) . '" r="9" fill="' . $c . '" opacity=".30"/>'
+                            . '<circle cx="' . vq_n( $fx ) . '" cy="' . vq_n( $y - $fh ) . '" r="4.4" fill="' . $c . '"/>';
+                }
+            }
+            echo '<path d="' . $blades . '" fill="' . $l[0] . '"/>';
+            if ( $stems ) { echo '<path d="' . $stems . '" fill="none" stroke="' . $l[0] . '" stroke-width="1.8"/>' . $heads; }
+        }
+        echo '</svg>';
+    }
+    /* Reusable palm-tree silhouette (<symbol>), placed with <use>. */
+    function vq_palm_symbol() {
+        echo '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>'
+           . '<path id="vq-frond" d="M0,0 C22,-26 66,-34 112,-4 C70,-18 30,-12 0,5 Z"/>'
+           . '<symbol id="vq-palm" viewBox="0 0 260 460">'
+           . '<g fill="#150829">'
+           . '<path d="M54,460 C76,350 104,240 122,142 L134,144 C116,244 90,352 76,460 Z"/>';
+        $fronds = [ [ -172, 1.0 ], [ -140, 1.05 ], [ -108, .95 ], [ -76, .9 ], [ -44, 1.05 ], [ -12, 1.0 ], [ 22, .9 ], [ 156, .9 ], [ 118, .75 ] ];
+        foreach ( $fronds as $f ) {
+            echo '<use href="#vq-frond" transform="translate(128,143) rotate(' . $f[0] . ') scale(' . $f[1] . ')"/>';
+        }
+        echo '</g></symbol></defs></svg>';
+    }
+    function vq_palm( $cls ) {
+        echo '<svg class="vq-palm ' . esc_attr( $cls ) . '" viewBox="0 0 260 460" preserveAspectRatio="xMinYMax meet" aria-hidden="true" focusable="false"><use href="#vq-palm"/></svg>';
+    }
+    /* Far mountains: back / mid / dark ridges, neon-pink edge line, horizon haze. */
+    function vq_far_mountains_svg() {
+        $back = '0,120 90,70 170,125 260,40 360,120 430,80 520,165 600,208 840,208 920,155 1010,70 1100,130 1190,30 1290,110 1370,60 1440,100';
+        $mid  = '0,170 70,130 150,175 240,110 330,170 420,140 500,205 940,205 1030,140 1120,180 1220,100 1310,165 1380,130 1440,160';
+        $dark = '0,205 60,185 140,210 220,175 300,208 380,190 460,225 980,225 1060,190 1140,210 1230,178 1320,208 1390,192 1440,205';
+        echo '<svg viewBox="0 0 1440 230" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+           . '<defs><linearGradient id="vq-haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A3D" stop-opacity="0"/><stop offset="1" stop-color="#FF8A3D" stop-opacity=".6"/></linearGradient></defs>'
+           . '<polygon points="' . $back . ' 1440,230 0,230" fill="#5A2A8C"/>'
+           . '<polyline class="vq-mtn-edge" points="' . $back . '" fill="none" stroke="#FF2D95" stroke-width="2" vector-effect="non-scaling-stroke"/>'
+           . '<polygon points="' . $mid . ' 1440,230 0,230" fill="#3B1D6B"/>'
+           . '<polyline class="vq-mtn-edge" points="' . $mid . '" fill="none" stroke="#FF2D95" stroke-width="1.5" stroke-opacity=".7" vector-effect="non-scaling-stroke"/>'
+           . '<polygon points="' . $dark . ' 1440,230 0,230" fill="#24113F"/>'
+           . '<rect x="0" y="120" width="1440" height="110" fill="url(#vq-haze)"/>'
+           . '</svg>';
+    }
+}
 ?>
 
 <div id="vq-home">
@@ -55,14 +134,6 @@ if ( ! function_exists( 'vq_mountain_row' ) ) {
     <!-- Retro Sun -->
     <div class="vq-sun-wrap">
       <div class="vq-sun-orb">
-        <?php
-        $sun_bands = [ 0, 76, 82, 87, 91, 94, 96.5, 98.5 ];
-        for ( $i = 1; $i < count( $sun_bands ); $i++ ) {
-            $b  = $sun_bands[ $i ];
-            $hh = ( $b - $sun_bands[ $i - 1 ] ) * 0.22;
-            echo '<div style="position:absolute;left:0;right:0;top:' . $b . '%;height:' . $hh . '%;background:var(--vq-bg);"></div>';
-        }
-        ?>
       </div>
       <div class="vq-sun-glow"></div>
     </div>
@@ -75,14 +146,13 @@ if ( ! function_exists( 'vq_mountain_row' ) ) {
       <div class="vq-grid-floor-fade"></div>
     </div>
 
-    <!-- Pixel Mountain Silhouettes -->
-    <div class="vq-horizon-wrap">
-      <?php
-      vq_mountain_row( 90, 0.25, 0.11, 2, 6,  5, 84, 0.55, 'linear-gradient(180deg,#6576A8 0%,#68414E 100%)' );
-      vq_mountain_row( 70, 0.33, 0.19, 3, 8,  7, 42, 0.85, 'linear-gradient(180deg,#911A4A 0%,#38071E 100%)' );
-      vq_mountain_row( 60, 0.45, 0.23, 3, 11, 8,  0, 1.00, 'linear-gradient(180deg,#38071E 0%,#14030E 100%)' );
-      ?>
-    </div>
+    <!-- Far mountains on the horizon -->
+    <div class="vq-mtn-far"><?php vq_far_mountains_svg(); ?></div>
+
+    <!-- Foreground: rolling hills with grass + flowers, palms on both edges -->
+    <div class="vq-horizon-wrap"><?php vq_hills_svg(); ?></div>
+    <?php vq_palm_symbol(); ?>
+    <?php vq_palm( 'vq-palm--l1' ); vq_palm( 'vq-palm--l2' ); vq_palm( 'vq-palm--r1' ); vq_palm( 'vq-palm--r2' ); ?>
 
     <canvas id="vq-particles" class="vq-particles"></canvas>
     <div class="vq-hero-vignette"></div>
@@ -632,7 +702,7 @@ if ( ! function_exists( 'vq_mountain_row' ) ) {
   if (sfCanvas) {
     var sfCtx = sfCanvas.getContext('2d');
     var sfW, sfH, stars;
-    var sfColors = ['#FED7AB','#EE1485','#19D3C5','#FFF1F7','#FFC23C'];
+    var sfColors = ['#FFFFFF','#FFFFFF','#FFF1F7','#C9B3FF','#FF8AC8'];
 
     function initStars() {
       sfW = sfCanvas.width  = sfCanvas.offsetWidth;
@@ -674,7 +744,7 @@ if ( ! function_exists( 'vq_mountain_row' ) ) {
   if (ptCanvas) {
     var ptCtx = ptCanvas.getContext('2d');
     var ptW, ptH, parts;
-    var ptColors = ['#EE1485','#FFC23C','#19D3C5'];
+    var ptColors = ['#FF2D95','#FFE14D','#2AD4FF'];
 
     function initParts() {
       ptW = ptCanvas.width  = ptCanvas.offsetWidth;
