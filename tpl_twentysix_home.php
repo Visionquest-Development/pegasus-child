@@ -78,9 +78,9 @@ if ( ! function_exists( 'vq_mountain_row' ) ) {
     <!-- Pixel Mountain Silhouettes -->
     <div class="vq-horizon-wrap">
       <?php
-      vq_mountain_row( 90, 0.25, 0.11, 2, 6,  5, 84, 0.55, 'linear-gradient(180deg,#1A8D85 0%,#21648B 100%)' );
-      vq_mountain_row( 70, 0.33, 0.19, 3, 8,  7, 42, 0.85, 'linear-gradient(180deg,#21648B 0%,#241F60 100%)' );
-      vq_mountain_row( 60, 0.45, 0.23, 3, 11, 8,  0, 1.00, 'linear-gradient(180deg,#241F60 0%,#0A0820 100%)' );
+      vq_mountain_row( 90, 0.25, 0.11, 2, 6,  5, 84, 0.55, 'linear-gradient(180deg,#6576A8 0%,#68414E 100%)' );
+      vq_mountain_row( 70, 0.33, 0.19, 3, 8,  7, 42, 0.85, 'linear-gradient(180deg,#911A4A 0%,#38071E 100%)' );
+      vq_mountain_row( 60, 0.45, 0.23, 3, 11, 8,  0, 1.00, 'linear-gradient(180deg,#38071E 0%,#14030E 100%)' );
       ?>
     </div>
 
@@ -632,7 +632,7 @@ if ( ! function_exists( 'vq_mountain_row' ) ) {
   if (sfCanvas) {
     var sfCtx = sfCanvas.getContext('2d');
     var sfW, sfH, stars;
-    var sfColors = ['#8BC644','#2BB673','#1A8D85','#E9E6FF','#21648B'];
+    var sfColors = ['#FED7AB','#EE1485','#19D3C5','#FFF1F7','#FFC23C'];
 
     function initStars() {
       sfW = sfCanvas.width  = sfCanvas.offsetWidth;
@@ -674,7 +674,7 @@ if ( ! function_exists( 'vq_mountain_row' ) ) {
   if (ptCanvas) {
     var ptCtx = ptCanvas.getContext('2d');
     var ptW, ptH, parts;
-    var ptColors = ['#8BC644','#2BB673','#1A8D85'];
+    var ptColors = ['#EE1485','#FFC23C','#19D3C5'];
 
     function initParts() {
       ptW = ptCanvas.width  = ptCanvas.offsetWidth;

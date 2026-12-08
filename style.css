@@ -798,6 +798,106 @@
 }
 
 /* ==========================================================================
+   HERO — GTA VI neon-sunset palette (colors only; scoped to .vq-hero)
+   Re-points the shared --vq-* tokens inside the hero so inline var() uses
+   (cursor, tag, brand) pick them up without touching other sections.
+   ========================================================================== */
+.vq-hero {
+  --vqh-bg-0:      #14030E; /* night, near-black plum  */
+  --vqh-bg-1:      #38071E; /* deep plum               */
+  --vqh-bg-2:      #5A0F3A; /* dusk magenta            */
+  --vqh-bg-3:      #911A4A; /* raspberry horizon       */
+  --vqh-pink:      #FF4DAA; /* neon pink (text-safe)   */
+  --vqh-pink-neon: #EE1485; /* neon pink (glow/lines)  */
+  --vqh-coral:     #FA7E55;
+  --vqh-gold:      #FFC23C;
+  --vqh-peach:     #FED7AB;
+  --vqh-teal:      #19D3C5;
+  --vqh-cyan:      #00C2FF;
+  --vqh-twilight:  #6576A8;
+  --vqh-ink:       #FFF1F7;
+  --vqh-ink-dim:   #FED7AB;
+
+  /* shared tokens, re-pointed for the hero only */
+  --vq-quinary:     var(--vqh-pink);
+  --vq-quarternary: var(--vqh-teal);
+  --vq-tertiary:    var(--vqh-teal);
+  --vq-ink:         var(--vqh-ink);
+  --vq-ink-dim:     var(--vqh-ink-dim);
+  --vq-line-2:      var(--vqh-bg-3);
+
+  background: linear-gradient(180deg, var(--vqh-bg-0) 0%, var(--vqh-bg-1) 32%, var(--vqh-bg-2) 62%, var(--vqh-bg-1) 88%, var(--vqh-bg-0) 100%);
+}
+.vq-hero .vq-hero-aurora {
+  background:
+    radial-gradient(ellipse 80% 60% at 25% 20%, rgba(238,20,133,.28) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 50% at 80% 30%, rgba(250,126,85,.22)  0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 50% 70%, rgba(25,211,197,.20)  0%, transparent 55%);
+}
+.vq-hero .vq-hero-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0, transparent 3px,
+    rgba(20,3,14,.22) 3px, rgba(20,3,14,.22) 4px
+  );
+}
+.vq-hero .vq-hero-vignette {
+  background:
+    radial-gradient(ellipse 120% 80% at 50% 50%, transparent 40%, rgba(20,3,14,.65) 100%),
+    linear-gradient(180deg, transparent 60%, var(--vq-bg) 100%);
+}
+.vq-hero .vq-sun-orb {
+  background: linear-gradient(180deg, var(--vqh-gold) 0%, var(--vqh-coral) 30%, var(--vqh-pink-neon) 58%, var(--vqh-bg-3) 80%, var(--vqh-bg-1) 100%);
+  box-shadow:
+    0 0 120px rgba(238,20,133,.45),
+    0 0 240px rgba(250,126,85,.25),
+    inset 0 -40px 80px rgba(56,7,30,.35);
+}
+.vq-hero .vq-sun-orb > div { background: var(--vqh-bg-1) !important; } /* sun stripe cut-outs */
+.vq-hero .vq-sun-glow {
+  background: radial-gradient(circle, rgba(238,20,133,.28) 0%, rgba(250,126,85,.12) 30%, transparent 60%);
+}
+.vq-hero .vq-grid-floor {
+  background-image:
+    linear-gradient(to right, rgba(25,211,197,.50) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(238,20,133,.65) 1px, transparent 1px);
+  box-shadow: inset 0 0 80px rgba(20,3,14,.6);
+}
+.vq-hero .vq-grid-floor-fade {
+  background: linear-gradient(to top, transparent 0%, transparent 20%, var(--vqh-bg-2) 100%);
+}
+.vq-hero .vq-hero-tag { background: rgba(56,7,30,.55); border-color: var(--vqh-pink-neon); }
+.vq-hero .vq-hero-brand {
+  color: var(--vqh-pink);
+  text-shadow: 0 2px 0 var(--vqh-bg-0), 0 0 3px var(--vqh-bg-0), 0 0 6px rgba(238,20,133,.9), 0 0 24px rgba(238,20,133,.65), 0 0 48px rgba(238,20,133,.35);
+}
+.vq-hero .vq-hero-main-text { text-shadow: 0 0 28px rgba(238,20,133,.35); }
+.vq-hero .vq-hero-sub { color: var(--vqh-teal); text-shadow: 0 0 14px rgba(25,211,197,.35); }
+.vq-hero .vq-hud-corner { color: var(--vqh-pink); }
+
+/* Hero buttons */
+.vq-hero .vq-btn {
+  color: var(--vqh-teal);
+  border-color: var(--vqh-teal);
+}
+.vq-hero .vq-btn:hover {
+  color: var(--vqh-ink);
+  -webkit-filter: drop-shadow(0 0 14px rgba(25,211,197,.6));
+          filter: drop-shadow(0 0 14px rgba(25,211,197,.6));
+}
+.vq-hero .vq-btn--primary {
+  background: linear-gradient(90deg, var(--vqh-gold) 0%, var(--vqh-coral) 45%, var(--vqh-pink) 100%);
+  color: #2A0516 !important;
+  border-color: var(--vqh-pink);
+  -webkit-filter: drop-shadow(0 0 10px rgba(238,20,133,.55));
+          filter: drop-shadow(0 0 10px rgba(238,20,133,.55));
+}
+.vq-hero .vq-btn--primary:hover {
+  -webkit-filter: drop-shadow(0 0 22px rgba(238,20,133,.9));
+          filter: drop-shadow(0 0 22px rgba(238,20,133,.9));
+}
+
+/* ==========================================================================
    CREDIBILITY STRIP
    ========================================================================== */
 .vq-strip {
