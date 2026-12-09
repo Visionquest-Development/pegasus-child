@@ -743,14 +743,21 @@
   max-width: 960px;
   color: var(--vq-ink);
 }
-.vq-hero-brand {
+/* Hero wordmark: uses the .hero-text gradient (navy -> blue -> teal -> green) */
+.vq-hero .hero-text {
   display: block;
   font-family: var(--font-pixel);
   font-size: 28px;
   line-height: 1.6;
-  color: var(--vq-quinary);
-  text-shadow: 0 0 24px rgba(139,198,68,.4);
+  padding: 0;
+  letter-spacing: normal;
   margin-bottom: 24px;
+  background: linear-gradient(to right, #241F60, #21648B, #1A8D85, #2BB673, #8BC644);
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-filter: drop-shadow(1px 1px 0 rgba(233,230,255,.85)) drop-shadow(-1px -1px 0 rgba(233,230,255,.55)) drop-shadow(0 0 8px rgba(233,230,255,.45));
+          filter: drop-shadow(1px 1px 0 rgba(233,230,255,.85)) drop-shadow(-1px -1px 0 rgba(233,230,255,.55)) drop-shadow(0 0 8px rgba(233,230,255,.45));
 }
 .vq-hero-main-text {
   display: block;
@@ -918,30 +925,35 @@
           filter: drop-shadow(0 0 4px #FF2D95);
 }
 
-/* Foreground: rolling hills with grass + flowers, palms on both edges */
-.vq-hero .vq-horizon-wrap { height: 210px; z-index: 4; pointer-events: none; }
+/* Foreground: rolling hills with fine grass */
+.vq-hero .vq-horizon-wrap { height: 210px; z-index: 7; pointer-events: none; }
 .vq-hero .vq-horizon-wrap svg { display: block; width: 100%; height: 100%; }
-.vq-hero .vq-palm {
+
+/* Low drifting mist between the grid and the hills */
+.vq-hero .vq-fg-mist {
   position: absolute;
-  bottom: 0;
-  z-index: 5;
-  width: auto;
+  left: -12%; right: -12%;
+  bottom: 60px;
+  height: 170px;
+  z-index: 7;
   pointer-events: none;
-  overflow: visible;
-  -webkit-filter: drop-shadow(0 0 5px rgba(255,45,149,.75));
-          filter: drop-shadow(0 0 5px rgba(255,45,149,.75));
+  background:
+    radial-gradient(ellipse 30% 45% at 22% 60%, rgba(255,45,149,.26) 0%, transparent 70%),
+    radial-gradient(ellipse 34% 50% at 58% 55%, rgba(139,79,214,.34) 0%, transparent 72%),
+    radial-gradient(ellipse 28% 45% at 86% 62%, rgba(255,45,149,.24) 0%, transparent 70%);
+  -webkit-filter: blur(14px);
+          filter: blur(14px);
+  -webkit-animation: vq-mist-drift 28s ease-in-out infinite alternate;
+          animation: vq-mist-drift 28s ease-in-out infinite alternate;
 }
-.vq-hero .vq-palm--l1 { left: -34px;  height: 270px; }
-.vq-hero .vq-palm--l2 { left: 110px;  height: 150px; }
-.vq-hero .vq-palm--r1 { right: -34px; height: 520px; -webkit-transform: scaleX(-1); transform: scaleX(-1); }
-.vq-hero .vq-palm--r2 { right: 160px; height: 300px; -webkit-transform: scaleX(-1); transform: scaleX(-1); }
+@-webkit-keyframes vq-mist-drift { from { -webkit-transform: translateX(-4%); } to { -webkit-transform: translateX(4%); } }
+@keyframes vq-mist-drift { from { transform: translateX(-4%); } to { transform: translateX(4%); } }
+@media (prefers-reduced-motion: reduce) {
+  .vq-hero .vq-fg-mist { -webkit-animation: none; animation: none; }
+}
 
 /* Hero text + buttons */
 .vq-hero .vq-hero-tag { background: rgba(27,16,64,.65); border-color: var(--vqh-pink-neon); }
-.vq-hero .vq-hero-brand {
-  color: var(--vqh-pink);
-  text-shadow: 0 2px 0 var(--vqh-bg-0), 0 0 3px var(--vqh-bg-0), 0 0 6px rgba(255,45,149,.9), 0 0 24px rgba(255,45,149,.65), 0 0 48px rgba(255,45,149,.35);
-}
 .vq-hero .vq-hero-main-text { text-shadow: 0 2px 14px rgba(20,10,52,.85), 0 0 28px rgba(255,45,149,.30); }
 .vq-hero .vq-hero-sub { color: var(--vqh-teal); text-shadow: 0 0 10px rgba(20,10,52,.9), 0 0 14px rgba(25,211,197,.35); }
 .vq-hero .vq-hud-corner { color: var(--vqh-pink); }
@@ -975,10 +987,6 @@
       linear-gradient(180deg, transparent 88%, var(--vq-bg) 100%);
   }
   .vq-hero .vq-horizon-wrap { height: 150px; }
-  .vq-hero .vq-palm--l1 { height: 150px; left: -24px; }
-  .vq-hero .vq-palm--l2 { display: none; }
-  .vq-hero .vq-palm--r1 { height: 250px; right: -24px; }
-  .vq-hero .vq-palm--r2 { height: 140px; right: 80px; }
 }
 
 /* ==========================================================================
@@ -1590,7 +1598,7 @@ a.vq-work-card {
   .navbar-brand { width: 80%; }
   .vq-hero-inner      { padding: 80px 24px 120px; }
   .vq-hero-main-text  { font-size: 36px; }
-  .vq-hero-brand      { font-size: 18px; }
+  .vq-hero .hero-text { font-size: 18px; }
   .vq-h2              { font-size: 32px; }
   .vq-ai-title        { font-size: 32px; }
   .vq-cta-title       { font-size: 36px; }

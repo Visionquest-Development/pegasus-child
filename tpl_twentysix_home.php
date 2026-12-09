@@ -29,61 +29,62 @@ if ( ! function_exists( 'vq_hill_y' ) ) {
         return $l[1] + $l[2] * sin( $x * $l[3] + $l[4] ) + $l[5] * sin( $x * $l[6] + $l[7] );
     }
     function vq_n( $v ) { return number_format( $v, 1, '.', '' ); }
-    /* Foreground: layered purple hills topped with grass blades and wildflowers. */
+    function vq_hill_pts( $l, $W ) {
+        $pts = '';
+        for ( $x = 0; $x <= $W; $x += 12 ) { $pts .= ( '' === $pts ? 'M' : ' L' ) . $x . ',' . vq_n( vq_hill_y( $x, $l ) ); }
+        return $pts;
+    }
+    /* Foreground: layered purple hills with a faint neon rim and fine grass silhouettes. */
     function vq_hills_svg() {
         $W = 1440; $H = 210;
         $layers = [
-            // fill, base y, amp1, freq1, phase1, amp2, freq2, phase2
-            [ '#4A2480',  70, 20, 0.0042, 0.4, 10, 0.011, 1.3 ],
-            [ '#301561', 118, 15, 0.0055, 2.0,  8, 0.014, 0.2 ],
-            [ '#1A0A38', 162, 10, 0.0060, 4.0,  6, 0.017, 2.2 ],
+            // fill url, base y, amp1, freq1, phase1, amp2, freq2, phase2
+            [ 'url(#vq-hill-0)',  70, 20, 0.0042, 0.4, 10, 0.011, 1.3 ],
+            [ 'url(#vq-hill-1)', 118, 15, 0.0055, 2.0,  8, 0.014, 0.2 ],
+            [ 'url(#vq-hill-2)', 162, 10, 0.0060, 4.0,  6, 0.017, 2.2 ],
         ];
-        $flower_cols = [ '#FF2D95', '#FFE14D', '#2AD4FF', '#FF8A3D' ];
+        $grads = '<defs>'
+            . '<linearGradient id="vq-hill-0" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="210"><stop offset="0" stop-color="#6A34A8"/><stop offset="1" stop-color="#3A1C6E"/></linearGradient>'
+            . '<linearGradient id="vq-hill-1" gradientUnits="userSpaceOnUse" x1="0" y1="90" x2="0" y2="210"><stop offset="0" stop-color="#4A2486"/><stop offset="1" stop-color="#22104A"/></linearGradient>'
+            . '<linearGradient id="vq-hill-2" gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="0" y2="210"><stop offset="0" stop-color="#2C1558"/><stop offset="1" stop-color="#140A2A"/></linearGradient>'
+            . '</defs>';
         echo '<svg viewBox="0 0 ' . $W . ' ' . $H . '" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">';
+        echo $grads;
+        echo '<defs><filter id="vq-rimglow" x="-2%" y="-20%" width="104%" height="140%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="2.5" result="b"/><feColorMatrix in="b" type="matrix" values="0 0 0 0 1  0 0 0 0 0.18  0 0 0 0 0.58  0 0 0 0.55 0"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
         foreach ( $layers as $li => $l ) {
-            $pts = 'M0,' . $H;
-            for ( $x = 0; $x <= $W; $x += 12 ) { $pts .= ' L' . $x . ',' . vq_n( vq_hill_y( $x, $l ) ); }
-            $pts .= ' L' . $W . ',' . $H . ' Z';
-            echo '<path d="' . $pts . '" fill="' . $l[0] . '"/>';
-            if ( $li === 0 ) { continue; }
-            $blades = ''; $stems = ''; $heads = '';
-            $i = 0;
-            for ( $x = 4 + $li * 3; $x < $W; $x += 8 + ( ( $i * 7 ) % 7 ) ) {
+            $ridge = vq_hill_pts( $l, $W );
+            $body  = $ridge . ' L' . $W . ',' . $H . ' L0,' . $H . ' Z';
+            echo '<path d="' . $body . '" fill="' . $l[0] . '"/>';
+            if ( 0 === $li ) { continue; }
+            // subtle neon pink rim on the ridge of the two front hills
+            $rim_o = ( 1 === $li ) ? '0.50' : '0.60';
+            echo '<path class="vq-hill-rim" d="' . $ridge . '" fill="none" stroke="#FF2D95" stroke-opacity="' . $rim_o . '" stroke-width="1.5" vector-effect="non-scaling-stroke" filter="url(#vq-rimglow)"/>';
+            // fine, dense grass: tufts of thin curved blades growing from the hill face
+            $dark   = ( 1 === $li ) ? '#1B0C38' : '#0E0522';
+            $blades = '';
+            $tip_hi = '';
+            $i      = 0;
+            $step   = ( 1 === $li ) ? 8 : 5;
+            for ( $x = 2 + $li; $x < $W; $x += $step + ( ( $i * 7 ) % 3 ) * 0.9 ) {
                 $i++;
-                $y    = vq_hill_y( $x, $l );
-                $h    = 11 + ( ( $i * 13 ) % 17 ) + $li * 4;
-                $lean = ( ( $i * 5 ) % 7 - 3 ) * 2;
-                $blades .= 'M' . vq_n( $x - 2.2 ) . ',' . vq_n( $y + 2 ) . ' Q' . vq_n( $x + $lean * .4 ) . ',' . vq_n( $y - $h * .6 ) . ' ' . vq_n( $x + $lean ) . ',' . vq_n( $y - $h )
-                         . ' Q' . vq_n( $x + $lean * .4 + 2 ) . ',' . vq_n( $y - $h * .5 ) . ' ' . vq_n( $x + 2.4 ) . ',' . vq_n( $y + 2 ) . 'Z';
-                if ( $li === 2 && $i % 4 === 0 ) {
-                    $fh   = 24 + ( ( $i * 11 ) % 20 );
-                    $fx   = $x + $lean;
-                    $stems .= 'M' . vq_n( $x ) . ',' . vq_n( $y + 2 ) . ' Q' . vq_n( $x + $lean * .3 ) . ',' . vq_n( $y - $fh * .5 ) . ' ' . vq_n( $fx ) . ',' . vq_n( $y - $fh );
-                    $c = $flower_cols[ intdiv( $i, 4 ) % 4 ];
-                    $heads .= '<circle cx="' . vq_n( $fx ) . '" cy="' . vq_n( $y - $fh ) . '" r="9" fill="' . $c . '" opacity=".30"/>'
-                            . '<circle cx="' . vq_n( $fx ) . '" cy="' . vq_n( $y - $fh ) . '" r="4.4" fill="' . $c . '"/>';
+                for ( $k = 0; $k < 3; $k++ ) {
+                    $bx   = $x + ( $k - 1 ) * 1.9;
+                    $y    = vq_hill_y( $bx, $l );
+                    $h    = ( 1 === $li ? 7 : 11 ) + ( ( ( $i * 13 ) + $k * 5 ) % 9 ) * ( 1 === $li ? 0.6 : 1.0 );
+                    $lean = ( ( ( $i * 5 ) + $k * 3 ) % 9 - 4 ) * 1.3 + sin( $bx * 0.01 ) * 2;
+                    $w    = ( 1 === $li ) ? 0.6 : 0.8;
+                    $blades .= 'M' . vq_n( $bx - $w ) . ',' . vq_n( $y + 26 ) . ' Q' . vq_n( $bx + $lean * .3 ) . ',' . vq_n( $y - $h * .45 + 10 ) . ' ' . vq_n( $bx + $lean ) . ',' . vq_n( $y - $h )
+                             . ' Q' . vq_n( $bx + $lean * .3 + $w * .6 ) . ',' . vq_n( $y - $h * .4 + 10 ) . ' ' . vq_n( $bx + $w ) . ',' . vq_n( $y + 26 ) . 'Z';
+                    // a few front-layer blade tips catch a faint pink / cyan rim highlight
+                    if ( 2 === $li && 1 === $k && 0 === $i % 13 ) {
+                        $c = ( 0 === ( intdiv( $i, 13 ) % 2 ) ) ? '#FF4DAA' : '#2AD4FF';
+                        $tip_hi .= '<path d="M' . vq_n( $bx + $lean * .62 ) . ',' . vq_n( $y - $h * .55 ) . ' Q' . vq_n( $bx + $lean * .85 ) . ',' . vq_n( $y - $h * .8 ) . ' ' . vq_n( $bx + $lean ) . ',' . vq_n( $y - $h ) . '" stroke="' . $c . '" stroke-opacity=".5" stroke-width="1" fill="none"/>';
+                    }
                 }
             }
-            echo '<path d="' . $blades . '" fill="' . $l[0] . '"/>';
-            if ( $stems ) { echo '<path d="' . $stems . '" fill="none" stroke="' . $l[0] . '" stroke-width="1.8"/>' . $heads; }
+            echo '<path d="' . $blades . '" fill="' . $dark . '"/>' . $tip_hi;
         }
         echo '</svg>';
-    }
-    /* Reusable palm-tree silhouette (<symbol>), placed with <use>. */
-    function vq_palm_symbol() {
-        echo '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>'
-           . '<path id="vq-frond" d="M0,0 C22,-26 66,-34 112,-4 C70,-18 30,-12 0,5 Z"/>'
-           . '<symbol id="vq-palm" viewBox="0 0 260 460">'
-           . '<g fill="#150829">'
-           . '<path d="M54,460 C76,350 104,240 122,142 L134,144 C116,244 90,352 76,460 Z"/>';
-        $fronds = [ [ -172, 1.0 ], [ -140, 1.05 ], [ -108, .95 ], [ -76, .9 ], [ -44, 1.05 ], [ -12, 1.0 ], [ 22, .9 ], [ 156, .9 ], [ 118, .75 ] ];
-        foreach ( $fronds as $f ) {
-            echo '<use href="#vq-frond" transform="translate(128,143) rotate(' . $f[0] . ') scale(' . $f[1] . ')"/>';
-        }
-        echo '</g></symbol></defs></svg>';
-    }
-    function vq_palm( $cls ) {
-        echo '<svg class="vq-palm ' . esc_attr( $cls ) . '" viewBox="0 0 260 460" preserveAspectRatio="xMinYMax meet" aria-hidden="true" focusable="false"><use href="#vq-palm"/></svg>';
     }
     /* Far mountains: back / mid / dark ridges, neon-pink edge line, horizon haze. */
     function vq_far_mountains_svg() {
@@ -149,13 +150,15 @@ if ( ! function_exists( 'vq_hill_y' ) ) {
     <!-- Far mountains on the horizon -->
     <div class="vq-mtn-far"><?php vq_far_mountains_svg(); ?></div>
 
-    <!-- Foreground: rolling hills with grass + flowers, palms on both edges -->
-    <div class="vq-horizon-wrap"><?php vq_hills_svg(); ?></div>
-    <?php vq_palm_symbol(); ?>
-    <?php vq_palm( 'vq-palm--l1' ); vq_palm( 'vq-palm--l2' ); vq_palm( 'vq-palm--r1' ); vq_palm( 'vq-palm--r2' ); ?>
 
     <canvas id="vq-particles" class="vq-particles"></canvas>
     <div class="vq-hero-vignette"></div>
+
+    <!-- Foreground haze / mist (drifts slowly) -->
+    <div class="vq-fg-mist"></div>
+
+    <!-- Foreground: rolling hills with fine grass -->
+    <div class="vq-horizon-wrap"><?php vq_hills_svg(); ?></div>
 
     <div class="vq-hero-inner">
 
@@ -165,7 +168,7 @@ if ( ! function_exists( 'vq_hill_y' ) ) {
       </div>
 
       <h1 class="vq-hero-title">
-        <span class="vq-hero-brand">VISIONQUEST</span>
+        <span class="hero-text">VISIONQUEST</span>
         <span class="vq-hero-main-text" id="vq-line1"><span class="vq-blink" id="vq-cur1" style="color:var(--vq-quinary)">▌</span></span>
       </h1>
 
