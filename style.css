@@ -3707,3 +3707,10 @@ a.vq-contact-block-value:hover {
   .vq-ph-motif--timeline { width: 480px; margin-bottom: -48px; }
   .vq-ph-motif--radar { width: 200px; height: 200px; margin-bottom: -64px; }
 }
+
+/* Homepage hero grid floor: same forward motion as the Services page header grid
+   (vq-ph-grid, one cell per 2.4s); grid colors unchanged. */
+@media (prefers-reduced-motion: no-preference) {
+  .vq-hero .vq-grid-floor { animation: vq-hero-grid 2.4s linear infinite; }
+}
+@keyframes vq-hero-grid { to { background-position: 0 60px, 0 60px; } }
