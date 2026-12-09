@@ -1,4 +1,0 @@
-/* VisionQuest homepage GSAP effects — enqueued from functions.php (front page only).
-   Companion to assets/js/vq-home-gsap.js. */
-.vq-split-line { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
-.vq-split-word { display: inline-block; will-change: transform; }

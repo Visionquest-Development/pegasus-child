@@ -1,6 +1,6 @@
 # VisionQuest per-page Small headers
 
-Each page below uses the Pegasus parent theme's built-in **Additional Header Options** metabox (page edit screen) set to **Small Header**. The visible content is the page's **Header Content wysiwyg** field. Styling is in `style.css` (block `PAGE HEADERS`, classes `.vq-ph`, `.vq-ph--{page}`); GSAP entrances are in `assets/js/vq-page-headers.js`, enqueued from `functions.php` (`vq_enqueue_page_headers()`).
+Each page below uses the Pegasus parent theme's built-in **Additional Header Options** metabox (page edit screen) set to **Small Header**. The visible content is the page's **Header Content wysiwyg** field. Styling is in `style.css` (block `PAGE HEADERS`, classes `.vq-ph`, `.vq-ph--{page}`); GSAP entrances are in the child theme's `js/pegasus_custom.js` (the "VisionQuest per-page Small header GSAP entrances" block), which `functions.php` enqueues site-wide as `visionquest_custom_js` with `gsap-js` and `gsap-scrolltrigger` as dependencies. That block no-ops on pages without a `.vq-ph` header.
 
 ## How it hooks in
 

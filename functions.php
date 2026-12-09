@@ -64,7 +64,9 @@
 			wp_enqueue_script( 'lightbox_js', get_stylesheet_directory_uri() . '/js/lightbox.min.js', array( 'jquery' ), filemtime( get_stylesheet_directory() . '/js/lightbox.min.js' ), true );
 		}
 
-		wp_enqueue_script( 'visionquest_custom_js', get_stylesheet_directory_uri() . '/js/pegasus_custom.js', array(), '', true );
+		// js/pegasus_custom.js also holds the homepage + page-header GSAP effects (moved from
+		// assets/js/vq-home-gsap.js and assets/js/vq-page-headers.js), so it must load after GSAP.
+		wp_enqueue_script( 'visionquest_custom_js', get_stylesheet_directory_uri() . '/js/pegasus_custom.js', array( 'jquery', 'gsap-js', 'gsap-scrolltrigger' ), (string) filemtime( get_stylesheet_directory() . '/js/pegasus_custom.js' ), true );
 		
 		if(is_page( '211' ) || is_category() ) wp_enqueue_script( 'classie_custom_js', get_stylesheet_directory_uri() . '/js/classie.js', array(), '', true );
 		if(is_page( '211' ) || is_category() ) wp_enqueue_script('pegasus_custom_blog_js', get_stylesheet_directory_uri() .'/js/blog-js.js', array('jquery'), false, true);
@@ -506,41 +508,11 @@
 
 	}
 
-	/* ========================================================================
-	=================== Homepage GSAP: core + ScrollTrigger + CSS + JS ==========
-	========================================================================*/
-	add_action( 'wp_enqueue_scripts', 'vq_enqueue_home_gsap', 20 );
-	function vq_enqueue_home_gsap() {
-		if ( ! vq_is_gsap_home() ) { return; }
-
-		// GSAP core + ScrollTrigger (same CDN build the theme already registers as gsap-js / gsap-scrolltrigger
-		// in pegasus_child_bootstrap_js(); registered here too in case that changes).
-		if ( ! wp_script_is( 'gsap-js', 'registered' ) ) {
-			wp_register_script( 'gsap-js', 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.2/gsap.min.js', array(), null, true );
-		}
-		if ( ! wp_script_is( 'gsap-scrolltrigger', 'registered' ) ) {
-			wp_register_script( 'gsap-scrolltrigger', 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.2/ScrollTrigger.min.js', array( 'gsap-js' ), null, true );
-		}
-		wp_enqueue_script( 'gsap-js' );
-		wp_enqueue_script( 'gsap-scrolltrigger' );
-
-		$css = '/assets/css/vq-home-gsap.css';
-		wp_enqueue_style( 'vq-home-gsap', get_stylesheet_directory_uri() . $css, array( 'child-style' ), filemtime( get_stylesheet_directory() . $css ) );
-
-		$js = '/assets/js/vq-home-gsap.js';
-		wp_enqueue_script(
-			'vq-home-gsap',
-			get_stylesheet_directory_uri() . $js,
-			array( 'gsap-js', 'gsap-scrolltrigger' ),
-			filemtime( get_stylesheet_directory() . $js ),
-			array( 'in_footer' => true, 'strategy' => 'defer' )
-		);
-	}
-
 	/* ================================================================
 	   PER-PAGE SMALL HEADERS (Pegasus "Additional header" > Header Content)
 	   Pages whose Additional Header is "sml-header" and whose Header Content
-	   contains a .vq-ph block get body.vq-ph-active plus the GSAP entrance JS.
+	   contains a .vq-ph block get body.vq-ph-active. The GSAP entrance JS lives in
+	   js/pegasus_custom.js (enqueued site-wide after GSAP) and no-ops when there is no .vq-ph.
 	   CSS lives in style.css (PAGE HEADERS block).
 	================================================================ */
 	function vq_page_has_ph( $post_id = 0 ) {
@@ -554,29 +526,6 @@
 	function vq_page_header_body_class( $classes ) {
 		if ( vq_page_has_ph() ) { $classes[] = 'vq-ph-active'; }
 		return $classes;
-	}
-
-	add_action( 'wp_enqueue_scripts', 'vq_enqueue_page_headers', 20 );
-	function vq_enqueue_page_headers() {
-		if ( ! vq_page_has_ph() ) { return; }
-
-		if ( ! wp_script_is( 'gsap-js', 'registered' ) ) {
-			wp_register_script( 'gsap-js', 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.2/gsap.min.js', array(), null, true );
-		}
-		if ( ! wp_script_is( 'gsap-scrolltrigger', 'registered' ) ) {
-			wp_register_script( 'gsap-scrolltrigger', 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.2/ScrollTrigger.min.js', array( 'gsap-js' ), null, true );
-		}
-		wp_enqueue_script( 'gsap-js' );
-		wp_enqueue_script( 'gsap-scrolltrigger' );
-
-		$js = '/assets/js/vq-page-headers.js';
-		wp_enqueue_script(
-			'vq-page-headers',
-			get_stylesheet_directory_uri() . $js,
-			array( 'gsap-js', 'gsap-scrolltrigger' ),
-			filemtime( get_stylesheet_directory() . $js ),
-			array( 'in_footer' => true, 'strategy' => 'defer' )
-		);
 	}
 
 	//* Enqueue script to activate WOW.js

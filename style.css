@@ -3718,3 +3718,13 @@ a.vq-contact-block-value:hover {
   .vq-hero .vq-grid-floor { animation: vq-hero-grid 2.4s linear infinite; }
 }
 @keyframes vq-hero-grid { to { background-position: 0 60px, 0 60px; } }
+
+/* ==========================================================================
+   HOMEPAGE GSAP EFFECTS (split-word masks)
+   Moved from assets/css/vq-home-gsap.css so all homepage GSAP styles live in the
+   child style.css. Appended at the end to keep the previous cascade order
+   (the separate file used to load after style.css).
+   ========================================================================== */
+/* VisionQuest homepage GSAP effects — companion to the homepage GSAP block in js/pegasus_custom.js. */
+.vq-split-line { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+.vq-split-word { display: inline-block; will-change: transform; }
