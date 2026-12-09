@@ -823,6 +823,7 @@
   --vqh-sun-orange:  #FF9A2E;
   --vqh-magenta:     #C2189B;
   --vqh-cyan:        #00C2FF;
+  --vqh-haze:        #2BB673; /* horizon haze at the base of the mountains (was magenta #C2189B) */
 
   /* shared tokens, re-pointed for the hero only */
   --vq-quinary:     var(--vqh-lime);
@@ -931,8 +932,8 @@
 }
 .vq-hero .vq-mtn-edge--back { stroke: var(--vqh-cyan); }
 .vq-hero .vq-mtn-edge--mid  { stroke: var(--vqh-magenta); stroke-opacity: .9; }
-.vq-hero .vq-haze-stop-top    { stop-color: #C2189B; stop-opacity: 0; }
-.vq-hero .vq-haze-stop-bottom { stop-color: #C2189B; stop-opacity: .38; }
+.vq-hero .vq-haze-stop-top    { stop-color: var(--vqh-haze); stop-opacity: 0; }
+.vq-hero .vq-haze-stop-bottom { stop-color: var(--vqh-haze); stop-opacity: .38; }
 .vq-hero .vq-mtn-haze { fill: url(#vq-haze); }
 
 /* Star / particle canvas palettes (read by the hero's inline script via getComputedStyle) */
