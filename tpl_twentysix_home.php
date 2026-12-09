@@ -23,82 +23,20 @@ if ( ! function_exists( 'vq_mountain_row' ) ) {
     }
 }
 
-if ( ! function_exists( 'vq_hill_y' ) ) {
-    /* Smooth rolling-hill ridge height at x (sum of two sines). */
-    function vq_hill_y( $x, $l ) {
-        return $l[1] + $l[2] * sin( $x * $l[3] + $l[4] ) + $l[5] * sin( $x * $l[6] + $l[7] );
-    }
-    function vq_n( $v ) { return number_format( $v, 1, '.', '' ); }
-    function vq_hill_pts( $l, $W ) {
-        $pts = '';
-        for ( $x = 0; $x <= $W; $x += 12 ) { $pts .= ( '' === $pts ? 'M' : ' L' ) . $x . ',' . vq_n( vq_hill_y( $x, $l ) ); }
-        return $pts;
-    }
-    /* Foreground: layered purple hills with a faint neon rim and fine grass silhouettes. */
-    function vq_hills_svg() {
-        $W = 1440; $H = 210;
-        $layers = [
-            // fill url, base y, amp1, freq1, phase1, amp2, freq2, phase2
-            [ 'url(#vq-hill-0)',  70, 20, 0.0042, 0.4, 10, 0.011, 1.3 ],
-            [ 'url(#vq-hill-1)', 118, 15, 0.0055, 2.0,  8, 0.014, 0.2 ],
-            [ 'url(#vq-hill-2)', 162, 10, 0.0060, 4.0,  6, 0.017, 2.2 ],
-        ];
-        $grads = '<defs>'
-            . '<linearGradient id="vq-hill-0" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="210"><stop offset="0" stop-color="#6A34A8"/><stop offset="1" stop-color="#3A1C6E"/></linearGradient>'
-            . '<linearGradient id="vq-hill-1" gradientUnits="userSpaceOnUse" x1="0" y1="90" x2="0" y2="210"><stop offset="0" stop-color="#4A2486"/><stop offset="1" stop-color="#22104A"/></linearGradient>'
-            . '<linearGradient id="vq-hill-2" gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="0" y2="210"><stop offset="0" stop-color="#2C1558"/><stop offset="1" stop-color="#140A2A"/></linearGradient>'
-            . '</defs>';
-        echo '<svg viewBox="0 0 ' . $W . ' ' . $H . '" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">';
-        echo $grads;
-        echo '<defs><filter id="vq-rimglow" x="-2%" y="-20%" width="104%" height="140%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="2.5" result="b"/><feColorMatrix in="b" type="matrix" values="0 0 0 0 1  0 0 0 0 0.18  0 0 0 0 0.58  0 0 0 0.55 0"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
-        foreach ( $layers as $li => $l ) {
-            $ridge = vq_hill_pts( $l, $W );
-            $body  = $ridge . ' L' . $W . ',' . $H . ' L0,' . $H . ' Z';
-            echo '<path d="' . $body . '" fill="' . $l[0] . '"/>';
-            if ( 0 === $li ) { continue; }
-            // subtle neon pink rim on the ridge of the two front hills
-            $rim_o = ( 1 === $li ) ? '0.50' : '0.60';
-            echo '<path class="vq-hill-rim" d="' . $ridge . '" fill="none" stroke="#FF2D95" stroke-opacity="' . $rim_o . '" stroke-width="1.5" vector-effect="non-scaling-stroke" filter="url(#vq-rimglow)"/>';
-            // fine, dense grass: tufts of thin curved blades growing from the hill face
-            $dark   = ( 1 === $li ) ? '#1B0C38' : '#0E0522';
-            $blades = '';
-            $tip_hi = '';
-            $i      = 0;
-            $step   = ( 1 === $li ) ? 8 : 5;
-            for ( $x = 2 + $li; $x < $W; $x += $step + ( ( $i * 7 ) % 3 ) * 0.9 ) {
-                $i++;
-                for ( $k = 0; $k < 3; $k++ ) {
-                    $bx   = $x + ( $k - 1 ) * 1.9;
-                    $y    = vq_hill_y( $bx, $l );
-                    $h    = ( 1 === $li ? 7 : 11 ) + ( ( ( $i * 13 ) + $k * 5 ) % 9 ) * ( 1 === $li ? 0.6 : 1.0 );
-                    $lean = ( ( ( $i * 5 ) + $k * 3 ) % 9 - 4 ) * 1.3 + sin( $bx * 0.01 ) * 2;
-                    $w    = ( 1 === $li ) ? 0.6 : 0.8;
-                    $blades .= 'M' . vq_n( $bx - $w ) . ',' . vq_n( $y + 26 ) . ' Q' . vq_n( $bx + $lean * .3 ) . ',' . vq_n( $y - $h * .45 + 10 ) . ' ' . vq_n( $bx + $lean ) . ',' . vq_n( $y - $h )
-                             . ' Q' . vq_n( $bx + $lean * .3 + $w * .6 ) . ',' . vq_n( $y - $h * .4 + 10 ) . ' ' . vq_n( $bx + $w ) . ',' . vq_n( $y + 26 ) . 'Z';
-                    // a few front-layer blade tips catch a faint pink / cyan rim highlight
-                    if ( 2 === $li && 1 === $k && 0 === $i % 13 ) {
-                        $c = ( 0 === ( intdiv( $i, 13 ) % 2 ) ) ? '#FF4DAA' : '#2AD4FF';
-                        $tip_hi .= '<path d="M' . vq_n( $bx + $lean * .62 ) . ',' . vq_n( $y - $h * .55 ) . ' Q' . vq_n( $bx + $lean * .85 ) . ',' . vq_n( $y - $h * .8 ) . ' ' . vq_n( $bx + $lean ) . ',' . vq_n( $y - $h ) . '" stroke="' . $c . '" stroke-opacity=".5" stroke-width="1" fill="none"/>';
-                    }
-                }
-            }
-            echo '<path d="' . $blades . '" fill="' . $dark . '"/>' . $tip_hi;
-        }
-        echo '</svg>';
-    }
-    /* Far mountains: back / mid / dark ridges, neon-pink edge line, horizon haze. */
+if ( ! function_exists( 'vq_far_mountains_svg' ) ) {
+    /* Far mountains: back / mid / dark ridges, teal / lime edge line, horizon haze. */
     function vq_far_mountains_svg() {
         $back = '0,120 90,70 170,125 260,40 360,120 430,80 520,165 600,208 840,208 920,155 1010,70 1100,130 1190,30 1290,110 1370,60 1440,100';
         $mid  = '0,170 70,130 150,175 240,110 330,170 420,140 500,205 940,205 1030,140 1120,180 1220,100 1310,165 1380,130 1440,160';
         $dark = '0,205 60,185 140,210 220,175 300,208 380,190 460,225 980,225 1060,190 1140,210 1230,178 1320,208 1390,192 1440,205';
         echo '<svg viewBox="0 0 1440 230" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
-           . '<defs><linearGradient id="vq-haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A3D" stop-opacity="0"/><stop offset="1" stop-color="#FF8A3D" stop-opacity=".6"/></linearGradient></defs>'
-           . '<polygon points="' . $back . ' 1440,230 0,230" fill="#5A2A8C"/>'
-           . '<polyline class="vq-mtn-edge" points="' . $back . '" fill="none" stroke="#FF2D95" stroke-width="2" vector-effect="non-scaling-stroke"/>'
-           . '<polygon points="' . $mid . ' 1440,230 0,230" fill="#3B1D6B"/>'
-           . '<polyline class="vq-mtn-edge" points="' . $mid . '" fill="none" stroke="#FF2D95" stroke-width="1.5" stroke-opacity=".7" vector-effect="non-scaling-stroke"/>'
-           . '<polygon points="' . $dark . ' 1440,230 0,230" fill="#24113F"/>'
-           . '<rect x="0" y="120" width="1440" height="110" fill="url(#vq-haze)"/>'
+           . '<defs><linearGradient id="vq-haze" x1="0" y1="0" x2="0" y2="1"><stop class="vq-haze-stop-top" offset="0"/><stop class="vq-haze-stop-bottom" offset="1"/></linearGradient></defs>'
+           . '<polygon class="vq-mtn-fill-back" points="' . $back . ' 1440,230 0,230"/>'
+           . '<polyline class="vq-mtn-edge vq-mtn-edge--back" points="' . $back . '" stroke-width="2" vector-effect="non-scaling-stroke"/>'
+           . '<polygon class="vq-mtn-fill-mid" points="' . $mid . ' 1440,230 0,230"/>'
+           . '<polyline class="vq-mtn-edge vq-mtn-edge--mid" points="' . $mid . '" stroke-width="1.5" vector-effect="non-scaling-stroke"/>'
+           . '<polygon class="vq-mtn-fill-front" points="' . $dark . ' 1440,230 0,230"/>'
+           . '<rect class="vq-mtn-haze" x="0" y="120" width="1440" height="110"/>'
            . '</svg>';
     }
 }
@@ -154,26 +92,21 @@ if ( ! function_exists( 'vq_hill_y' ) ) {
     <canvas id="vq-particles" class="vq-particles"></canvas>
     <div class="vq-hero-vignette"></div>
 
-    <!-- Foreground haze / mist (drifts slowly) -->
-    <div class="vq-fg-mist"></div>
-
-    <!-- Foreground: rolling hills with fine grass -->
-    <div class="vq-horizon-wrap"><?php vq_hills_svg(); ?></div>
 
     <div class="vq-hero-inner">
 
       <div class="vq-hero-tag">
-        <span class="vq-blink" style="color:var(--vq-quinary)">■</span>
-        <span class="vq-font-mono" style="font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--vq-ink-dim)">Vq-OS v4.0 &nbsp;·&nbsp; Atlanta, GA</span>
+        <span class="vq-blink vq-hero-tag-dot">■</span>
+        <span class="vq-font-mono vq-hero-tag-text">Vq-OS v4.0 &nbsp;·&nbsp; Atlanta, GA</span>
       </div>
 
       <h1 class="vq-hero-title">
         <span class="hero-text">VISIONQUEST</span>
-        <span class="vq-hero-main-text" id="vq-line1"><span class="vq-blink" id="vq-cur1" style="color:var(--vq-quinary)">▌</span></span>
+        <span class="vq-hero-main-text" id="vq-line1"><span class="vq-blink vq-hero-cur1" id="vq-cur1">▌</span></span>
       </h1>
 
       <p class="vq-hero-sub" id="vq-line2-wrap">
-        <span id="vq-line2"></span><span class="vq-blink" id="vq-cur2" style="color:var(--vq-quarternary);display:none">▌</span>
+        <span id="vq-line2"></span><span class="vq-blink vq-hero-cur2" id="vq-cur2">▌</span>
       </p>
 
       <div class="vq-hero-ctas">
@@ -687,8 +620,8 @@ if ( ! function_exists( 'vq_hill_y' ) ) {
 
   if (line1El) {
     typewriter(line1El, 'If you can dream it, we can build it.', 45, function () {
-      if (cur1) cur1.style.display = 'none';
-      if (cur2) cur2.style.display = 'inline';
+      if (cur1) cur1.classList.add('is-off');
+      if (cur2) cur2.classList.add('is-on');
       if (line2El) typewriter(line2El, 'Software development in Atlanta.', 35);
     });
   }
@@ -698,7 +631,8 @@ if ( ! function_exists( 'vq_hill_y' ) ) {
   if (sfCanvas) {
     var sfCtx = sfCanvas.getContext('2d');
     var sfW, sfH, stars;
-    var sfColors = ['#FFFFFF','#FFFFFF','#FFF1F7','#C9B3FF','#FF8AC8'];
+    var sfCss    = getComputedStyle(sfCanvas);
+    var sfColors = ['--vqh-star-1','--vqh-star-2','--vqh-star-3','--vqh-star-4','--vqh-star-5'].map(function (v) { return sfCss.getPropertyValue(v).trim() || '#FFFFFF'; });
 
     function initStars() {
       sfW = sfCanvas.width  = sfCanvas.offsetWidth;
@@ -740,7 +674,8 @@ if ( ! function_exists( 'vq_hill_y' ) ) {
   if (ptCanvas) {
     var ptCtx = ptCanvas.getContext('2d');
     var ptW, ptH, parts;
-    var ptColors = ['#FF2D95','#FFE14D','#2AD4FF'];
+    var ptCss    = getComputedStyle(ptCanvas);
+    var ptColors = ['--vqh-particle-1','--vqh-particle-2','--vqh-particle-3'].map(function (v) { return ptCss.getPropertyValue(v).trim() || '#8BC644'; });
 
     function initParts() {
       ptW = ptCanvas.width  = ptCanvas.offsetWidth;

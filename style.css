@@ -702,14 +702,6 @@
   background: linear-gradient(to top, transparent 0%, transparent 20%, var(--vq-bg) 100%);
 }
 
-/* Mountain silhouettes */
-.vq-horizon-wrap {
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  height: 280px;
-  z-index: 4;
-}
-
 /* Pixel particles canvas */
 .vq-particles {
   position: absolute;
@@ -805,70 +797,68 @@
 }
 
 /* ==========================================================================
-   HERO — synthwave / outrun palette (colors + scenery; scoped to .vq-hero)
+   HERO — brand gradient palette (scoped to .vq-hero)
+   Brand gradient: #241F60 navy -> #21648B blue -> #1A8D85 teal -> #2BB673 green -> #8BC644 lime
    Re-points the shared --vq-* tokens inside the hero so inline var() uses
-   (cursor, tag, brand) pick them up without touching other sections.
+   (cursor, tag) pick them up without touching other sections.
    Horizon sits at 60% of the hero height (grid floor = bottom 40%).
+   Foreground (hills / grass / mist) removed — grid runs to the bottom of the hero.
    ========================================================================== */
 .vq-hero {
-  --vqh-bg-0:      #14030E;
-  --vqh-pink:      #FF4DAA; /* neon pink (text-safe)   */
-  --vqh-pink-neon: #FF2D95; /* neon pink (glow/lines)  */
-  --vqh-magenta:   #C2296F;
-  --vqh-coral:     #FF5A36;
-  --vqh-orange:    #FF8A3D;
-  --vqh-gold:      #FFE14D;
-  --vqh-teal:      #19D3C5;
-  --vqh-cyan:      #00C2FF;
-  --vqh-cyan-lt:   #2AD4FF;
-  --vqh-indigo:    #1B1040;
-  --vqh-violet:    #3A1A6B;
-  --vqh-floor-1:   #1A0F3D;
-  --vqh-floor-2:   #0B0A2A;
-  --vqh-ink:       #FFF1F7;
-  --vqh-ink-dim:   #FED7AB;
+  --vqh-navy:      #241F60;
+  --vqh-blue:      #21648B;
+  --vqh-teal:      #1A8D85;
+  --vqh-green:     #2BB673;
+  --vqh-lime:      #8BC644;
+  --vqh-sky-0:     #0A0820; /* near-black navy */
+  --vqh-sky-1:     #141038;
+  --vqh-sky-2:     #1C1750;
+  --vqh-floor-1:   #141040;
+  --vqh-floor-2:   #0A0820;
+  --vqh-ink:       #E9E6FF;
+  --vqh-ink-dim:   #B9B4E6;
 
-  --vq-quinary:     var(--vqh-pink);
-  --vq-quarternary: var(--vqh-teal);
+  /* shared tokens, re-pointed for the hero only */
+  --vq-quinary:     var(--vqh-lime);
+  --vq-quarternary: var(--vqh-green);
   --vq-tertiary:    var(--vqh-teal);
   --vq-ink:         var(--vqh-ink);
   --vq-ink-dim:     var(--vqh-ink-dim);
-  --vq-line-2:      var(--vqh-pink-neon);
+  --vq-line-2:      var(--vqh-teal);
 
-  /* sky: indigo -> violet -> magenta -> coral -> orange horizon */
+  /* sky: near-black navy -> navy, blue-teal horizon glow added by the aurora layer */
   background: linear-gradient(180deg,
-    var(--vqh-indigo) 0%, var(--vqh-violet) 24%, #7A2380 42%,
-    var(--vqh-magenta) 50%, var(--vqh-coral) 56%, var(--vqh-orange) 60%,
+    var(--vqh-sky-0) 0%, var(--vqh-sky-1) 26%, var(--vqh-sky-2) 46%, var(--vqh-navy) 60%,
     var(--vqh-floor-1) 60.1%, var(--vqh-floor-2) 100%);
 }
 
-/* soft pink / purple clouds + horizon glow */
+/* soft blue / teal glow at the horizon + faint teal-green pools in the sky */
 .vq-hero .vq-hero-aurora {
   background:
-    radial-gradient(ellipse 38% 9% at 18% 34%, rgba(255,45,149,.30) 0%, transparent 70%),
-    radial-gradient(ellipse 30% 7% at 78% 22%, rgba(154,92,214,.34) 0%, transparent 70%),
-    radial-gradient(ellipse 34% 8% at 62% 44%, rgba(255,45,149,.26) 0%, transparent 70%),
-    radial-gradient(ellipse 60% 14% at 50% 60%, rgba(255,138,61,.45) 0%, transparent 70%);
+    radial-gradient(ellipse 30% 7% at 18% 30%, rgba(43,182,115,.14) 0%, transparent 70%),
+    radial-gradient(ellipse 30% 7% at 80% 20%, rgba(33,100,139,.22) 0%, transparent 70%),
+    radial-gradient(ellipse 70% 16% at 62% 60%, rgba(33,100,139,.55) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 10% at 62% 60%, rgba(26,141,133,.40) 0%, transparent 70%);
 }
 .vq-hero .vq-hero-scanlines {
   background: repeating-linear-gradient(
     to bottom,
     transparent 0, transparent 3px,
-    rgba(11,10,42,.20) 3px, rgba(11,10,42,.20) 4px
+    rgba(10,8,32,.20) 3px, rgba(10,8,32,.20) 4px
   );
 }
-/* text scrim (keeps copy AA over the bright sky) + corner vignette + bottom fade */
+/* text scrim + corner vignette + bottom fade */
 .vq-hero .vq-hero-vignette {
   background:
-    linear-gradient(90deg, rgba(20,10,52,.80) 0%, rgba(20,10,52,.62) 38%, rgba(20,10,52,0) 68%),
-    radial-gradient(ellipse 120% 80% at 50% 50%, transparent 50%, rgba(11,10,42,.5) 100%),
+    linear-gradient(90deg, rgba(10,8,32,.62) 0%, rgba(10,8,32,.45) 38%, rgba(10,8,32,0) 68%),
+    radial-gradient(ellipse 120% 80% at 50% 50%, transparent 50%, rgba(10,8,32,.5) 100%),
     linear-gradient(180deg, transparent 88%, var(--vq-bg) 100%);
 }
 
 /* stars only in the sky */
 .vq-hero .vq-starfield { bottom: auto; height: 60%; }
 
-/* Sun: sits on the horizon, gold -> orange -> hot pink, horizontal slats */
+/* Sun: sits on the horizon, lime -> green -> teal -> blue, horizontal slats */
 .vq-hero .vq-sun-wrap {
   left: 70%;
   top: 60%;
@@ -877,7 +867,7 @@
   transform: translate(-50%, -94%);
 }
 .vq-hero .vq-sun-orb {
-  background: linear-gradient(180deg, #FFE14D 0%, #FF9A2E 45%, #FF2D95 100%);
+  background: linear-gradient(180deg, #8BC644 0%, #2BB673 34%, #1A8D85 62%, #21648B 100%);
   box-shadow: none;
   -webkit-mask-image: linear-gradient(180deg,
     #000 0 54%, transparent 54% 55.5%, #000 55.5% 60%, transparent 60% 62.5%,
@@ -889,25 +879,25 @@
     #000 77% 79%, transparent 79% 85.5%, #000 85.5% 88%, transparent 88% 96%, #000 96%);
 }
 .vq-hero .vq-sun-glow {
-  background: radial-gradient(circle, rgba(255,45,149,.38) 0%, rgba(255,138,61,.20) 32%, transparent 62%);
+  background: radial-gradient(circle, rgba(43,182,115,.36) 0%, rgba(26,141,133,.20) 32%, transparent 62%);
 }
 
-/* Grid floor: electric blue on dark indigo, glowing horizon line */
+/* Grid floor: blue/teal lines on dark navy, green horizon line */
 .vq-hero .vq-grid-wrap {
   height: 40%;
   background: linear-gradient(180deg, var(--vqh-floor-1) 0%, var(--vqh-floor-2) 100%);
-  box-shadow: 0 -4px 28px rgba(255,138,61,.65), 0 -1px 0 #FFB066;
+  box-shadow: 0 -4px 28px rgba(43,182,115,.55), 0 -1px 0 #2BB673;
 }
 .vq-hero .vq-grid-floor {
   background-image:
-    linear-gradient(to right, rgba(0,194,255,.80) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(42,212,255,.80) 1px, transparent 1px);
-  box-shadow: inset 0 0 80px rgba(11,10,42,.6);
-  -webkit-filter: drop-shadow(0 0 3px rgba(0,194,255,.85));
-          filter: drop-shadow(0 0 3px rgba(0,194,255,.85));
+    linear-gradient(to right, rgba(33,100,139,.95) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(26,141,133,.95) 1px, transparent 1px);
+  box-shadow: inset 0 0 80px rgba(10,8,32,.6);
+  -webkit-filter: drop-shadow(0 0 3px rgba(43,182,115,.75));
+          filter: drop-shadow(0 0 3px rgba(43,182,115,.75));
 }
 .vq-hero .vq-grid-floor-fade {
-  background: linear-gradient(to top, transparent 0%, transparent 25%, rgba(26,15,61,.85) 100%);
+  background: linear-gradient(to top, transparent 0%, transparent 25%, rgba(20,16,64,.80) 100%);
 }
 
 /* Far mountains on the horizon (inline SVG) */
@@ -920,73 +910,76 @@
   pointer-events: none;
 }
 .vq-hero .vq-mtn-far svg { display: block; width: 100%; height: 100%; }
+/* Mountain SVG colors (inline SVG presentation attributes moved here) */
+.vq-hero .vq-mtn-fill-back  { fill: #241F60; }
+.vq-hero .vq-mtn-fill-mid   { fill: #1C2A6E; }
+.vq-hero .vq-mtn-fill-front { fill: #141038; }
 .vq-hero .vq-mtn-edge {
-  -webkit-filter: drop-shadow(0 0 4px #FF2D95);
-          filter: drop-shadow(0 0 4px #FF2D95);
+  fill: none;
+  -webkit-filter: drop-shadow(0 0 4px #2BB673);
+          filter: drop-shadow(0 0 4px #2BB673);
+}
+.vq-hero .vq-mtn-edge--back { stroke: #1A8D85; }
+.vq-hero .vq-mtn-edge--mid  { stroke: #8BC644; stroke-opacity: .85; }
+.vq-hero .vq-haze-stop-top    { stop-color: #21648B; stop-opacity: 0; }
+.vq-hero .vq-haze-stop-bottom { stop-color: #21648B; stop-opacity: .6; }
+.vq-hero .vq-mtn-haze { fill: url(#vq-haze); }
+
+/* Star / particle canvas palettes (read by the hero's inline script via getComputedStyle) */
+.vq-hero {
+  --vqh-star-1: #FFFFFF;
+  --vqh-star-2: #FFFFFF;
+  --vqh-star-3: #E9E6FF;
+  --vqh-star-4: #8BC644;
+  --vqh-star-5: #2BB673;
+  --vqh-particle-1: #8BC644;
+  --vqh-particle-2: #2BB673;
+  --vqh-particle-3: #1A8D85;
 }
 
-/* Foreground: rolling hills with fine grass */
-.vq-hero .vq-horizon-wrap { height: 210px; z-index: 7; pointer-events: none; }
-.vq-hero .vq-horizon-wrap svg { display: block; width: 100%; height: 100%; }
-
-/* Low drifting mist between the grid and the hills */
-.vq-hero .vq-fg-mist {
-  position: absolute;
-  left: -12%; right: -12%;
-  bottom: 60px;
-  height: 170px;
-  z-index: 7;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 30% 45% at 22% 60%, rgba(255,45,149,.26) 0%, transparent 70%),
-    radial-gradient(ellipse 34% 50% at 58% 55%, rgba(139,79,214,.34) 0%, transparent 72%),
-    radial-gradient(ellipse 28% 45% at 86% 62%, rgba(255,45,149,.24) 0%, transparent 70%);
-  -webkit-filter: blur(14px);
-          filter: blur(14px);
-  -webkit-animation: vq-mist-drift 28s ease-in-out infinite alternate;
-          animation: vq-mist-drift 28s ease-in-out infinite alternate;
-}
-@-webkit-keyframes vq-mist-drift { from { -webkit-transform: translateX(-4%); } to { -webkit-transform: translateX(4%); } }
-@keyframes vq-mist-drift { from { transform: translateX(-4%); } to { transform: translateX(4%); } }
-@media (prefers-reduced-motion: reduce) {
-  .vq-hero .vq-fg-mist { -webkit-animation: none; animation: none; }
-}
+/* Hero tag + typewriter cursors (inline style="" moved here) */
+.vq-hero .vq-hero-tag-dot  { color: var(--vq-quinary); }
+.vq-hero .vq-hero-tag-text { font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: var(--vq-ink-dim); }
+.vq-hero .vq-hero-cur1 { color: var(--vq-quinary); }
+.vq-hero .vq-hero-cur2 { color: var(--vq-quarternary); display: none; }
+.vq-hero .vq-hero-cur1.is-off { display: none; }
+.vq-hero .vq-hero-cur2.is-on  { display: inline; }
 
 /* Hero text + buttons */
-.vq-hero .vq-hero-tag { background: rgba(27,16,64,.65); border-color: var(--vqh-pink-neon); }
-.vq-hero .vq-hero-main-text { text-shadow: 0 2px 14px rgba(20,10,52,.85), 0 0 28px rgba(255,45,149,.30); }
-.vq-hero .vq-hero-sub { color: var(--vqh-teal); text-shadow: 0 0 10px rgba(20,10,52,.9), 0 0 14px rgba(25,211,197,.35); }
-.vq-hero .vq-hud-corner { color: var(--vqh-pink); }
+.vq-hero .vq-hero-tag { background: rgba(20,16,56,.65); border-color: var(--vqh-green); }
+.vq-hero .vq-hero-main-text { text-shadow: 0 2px 14px rgba(10,8,32,.85), 0 0 28px rgba(43,182,115,.22); }
+.vq-hero .vq-hero-sub { color: #8BC644; text-shadow: 0 0 10px rgba(10,8,32,.9), 0 0 14px rgba(139,198,68,.35); }
+.vq-hero .vq-hud-corner { color: var(--vqh-green); }
 .vq-hero .vq-btn {
-  color: var(--vqh-teal);
-  border-color: var(--vqh-teal);
+  color: var(--vqh-lime);
+  border-color: var(--vqh-green);
 }
 .vq-hero .vq-btn:hover {
   color: var(--vqh-ink);
-  -webkit-filter: drop-shadow(0 0 14px rgba(25,211,197,.6));
-          filter: drop-shadow(0 0 14px rgba(25,211,197,.6));
+  -webkit-filter: drop-shadow(0 0 14px rgba(43,182,115,.6));
+          filter: drop-shadow(0 0 14px rgba(43,182,115,.6));
 }
 .vq-hero .vq-btn--primary {
-  background: linear-gradient(90deg, var(--vqh-gold) 0%, #FF9A2E 45%, var(--vqh-pink) 100%);
-  color: #2A0516 !important;
-  border-color: var(--vqh-pink);
-  -webkit-filter: drop-shadow(0 0 10px rgba(255,45,149,.55));
-          filter: drop-shadow(0 0 10px rgba(255,45,149,.55));
+  background: linear-gradient(to right, #241F60, #21648B, #1A8D85, #2BB673, #8BC644);
+  color: #FFFFFF !important;
+  border-color: var(--vqh-green);
+  text-shadow: 0 1px 2px rgba(10,8,32,.85);
+  -webkit-filter: drop-shadow(0 0 10px rgba(43,182,115,.5));
+          filter: drop-shadow(0 0 10px rgba(43,182,115,.5));
 }
 .vq-hero .vq-btn--primary:hover {
-  -webkit-filter: drop-shadow(0 0 22px rgba(255,45,149,.9));
-          filter: drop-shadow(0 0 22px rgba(255,45,149,.9));
+  -webkit-filter: drop-shadow(0 0 22px rgba(139,198,68,.8));
+          filter: drop-shadow(0 0 22px rgba(139,198,68,.8));
 }
 
 @media (max-width: 991px) {
   .vq-hero .vq-sun-wrap { left: 50%; width: 300px; height: 300px; }
   .vq-hero .vq-hero-vignette {
     background:
-      linear-gradient(180deg, rgba(20,10,52,.55) 0%, rgba(20,10,52,.62) 70%, rgba(20,10,52,0) 100%),
-      radial-gradient(ellipse 120% 80% at 50% 50%, transparent 50%, rgba(11,10,42,.5) 100%),
+      linear-gradient(180deg, rgba(10,8,32,.40) 0%, rgba(10,8,32,.48) 70%, rgba(10,8,32,0) 100%),
+      radial-gradient(ellipse 120% 80% at 50% 50%, transparent 50%, rgba(10,8,32,.5) 100%),
       linear-gradient(180deg, transparent 88%, var(--vq-bg) 100%);
   }
-  .vq-hero .vq-horizon-wrap { height: 150px; }
 }
 
 /* ==========================================================================
