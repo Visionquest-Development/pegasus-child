@@ -537,6 +537,48 @@
 		);
 	}
 
+	/* ================================================================
+	   PER-PAGE SMALL HEADERS (Pegasus "Additional header" > Header Content)
+	   Pages whose Additional Header is "sml-header" and whose Header Content
+	   contains a .vq-ph block get body.vq-ph-active plus the GSAP entrance JS.
+	   CSS lives in style.css (PAGE HEADERS block).
+	================================================================ */
+	function vq_page_has_ph( $post_id = 0 ) {
+		if ( ! is_singular() ) { return false; }
+		$post_id = $post_id ? $post_id : get_queried_object_id();
+		if ( ! $post_id || 'sml-header' !== get_post_meta( $post_id, 'pegasus_page_header_select', true ) ) { return false; }
+		return false !== strpos( (string) get_post_meta( $post_id, 'pegasus_page_header_wysiwyg', true ), 'vq-ph' );
+	}
+
+	add_filter( 'body_class', 'vq_page_header_body_class' );
+	function vq_page_header_body_class( $classes ) {
+		if ( vq_page_has_ph() ) { $classes[] = 'vq-ph-active'; }
+		return $classes;
+	}
+
+	add_action( 'wp_enqueue_scripts', 'vq_enqueue_page_headers', 20 );
+	function vq_enqueue_page_headers() {
+		if ( ! vq_page_has_ph() ) { return; }
+
+		if ( ! wp_script_is( 'gsap-js', 'registered' ) ) {
+			wp_register_script( 'gsap-js', 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.2/gsap.min.js', array(), null, true );
+		}
+		if ( ! wp_script_is( 'gsap-scrolltrigger', 'registered' ) ) {
+			wp_register_script( 'gsap-scrolltrigger', 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.2/ScrollTrigger.min.js', array( 'gsap-js' ), null, true );
+		}
+		wp_enqueue_script( 'gsap-js' );
+		wp_enqueue_script( 'gsap-scrolltrigger' );
+
+		$js = '/assets/js/vq-page-headers.js';
+		wp_enqueue_script(
+			'vq-page-headers',
+			get_stylesheet_directory_uri() . $js,
+			array( 'gsap-js', 'gsap-scrolltrigger' ),
+			filemtime( get_stylesheet_directory() . $js ),
+			array( 'in_footer' => true, 'strategy' => 'defer' )
+		);
+	}
+
 	//* Enqueue script to activate WOW.js
 	add_action('wp_enqueue_scripts', 'sk_wow_init_in_footer');
 	function sk_wow_init_in_footer() {
