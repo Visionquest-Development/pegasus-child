@@ -3330,9 +3330,8 @@ a.vq-contact-block-value:hover {
 
 /* ---------- SERVICES: synthwave grid floor + icon row ---------- */
 .vq-ph--services {
-  --ph-accent:   #5AA9FF; /* brand blue #21648B, lightened to read on the navy sky */
-  --ph-glow:     rgba(33,100,139,.45);
-  --ph-grad:     linear-gradient(to right, #3D86E0, #5AA9FF, #9CCBFF);
+  --ph-accent:   #2BB673;
+  --ph-glow:     rgba(33,100,139,.35);
   min-height: 440px;
 }
 .vq-ph--services .vq-ph-inner {
@@ -3388,14 +3387,14 @@ a.vq-contact-block-value:hover {
   align-items: center;
   gap: 10px;
   padding: 10px 16px;
-  border: 1px solid rgba(90,169,255,.5);
+  border: 1px solid rgba(0,194,255,.45);
   background: rgba(10,8,32,.65);
   font-family: var(--font-pixel, monospace);
   font-size: 10px;
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--ph-ink);
-  box-shadow: inset 0 0 14px rgba(90,169,255,.14);
+  box-shadow: inset 0 0 14px rgba(0,194,255,.12);
 }
 .vq-ph-icon-glyph { font-family: var(--font-sans, sans-serif); font-size: 16px; color: #8BC644; }
 
