@@ -22,6 +22,24 @@ if ( ! function_exists( 'vq_mountain_row' ) ) {
         echo '</div>';
     }
 }
+
+if ( ! function_exists( 'vq_far_mountains_svg' ) ) {
+    /* Far mountains: back / mid / dark ridges, teal / lime edge line, horizon haze. */
+    function vq_far_mountains_svg() {
+        $back = '0,120 90,70 170,125 260,40 360,120 430,80 520,165 600,208 840,208 920,155 1010,70 1100,130 1190,30 1290,110 1370,60 1440,100';
+        $mid  = '0,170 70,130 150,175 240,110 330,170 420,140 500,205 940,205 1030,140 1120,180 1220,100 1310,165 1380,130 1440,160';
+        $dark = '0,205 60,185 140,210 220,175 300,208 380,190 460,225 980,225 1060,190 1140,210 1230,178 1320,208 1390,192 1440,205';
+        echo '<svg viewBox="0 0 1440 230" preserveAspectRatio="none" aria-hidden="true" focusable="false">'
+           . '<defs><linearGradient id="vq-haze" x1="0" y1="0" x2="0" y2="1"><stop class="vq-haze-stop-top" offset="0"/><stop class="vq-haze-stop-bottom" offset="1"/></linearGradient></defs>'
+           . '<polygon class="vq-mtn-fill-back" points="' . $back . ' 1440,230 0,230"/>'
+           . '<polyline class="vq-mtn-edge vq-mtn-edge--back" points="' . $back . '" stroke-width="2" vector-effect="non-scaling-stroke"/>'
+           . '<polygon class="vq-mtn-fill-mid" points="' . $mid . ' 1440,230 0,230"/>'
+           . '<polyline class="vq-mtn-edge vq-mtn-edge--mid" points="' . $mid . '" stroke-width="1.5" vector-effect="non-scaling-stroke"/>'
+           . '<polygon class="vq-mtn-fill-front" points="' . $dark . ' 1440,230 0,230"/>'
+           . '<rect class="vq-mtn-haze" x="0" y="120" width="1440" height="110"/>'
+           . '</svg>';
+    }
+}
 ?>
 
 <div id="vq-home">
@@ -55,14 +73,6 @@ if ( ! function_exists( 'vq_mountain_row' ) ) {
     <!-- Retro Sun -->
     <div class="vq-sun-wrap">
       <div class="vq-sun-orb">
-        <?php
-        $sun_bands = [ 0, 76, 82, 87, 91, 94, 96.5, 98.5 ];
-        for ( $i = 1; $i < count( $sun_bands ); $i++ ) {
-            $b  = $sun_bands[ $i ];
-            $hh = ( $b - $sun_bands[ $i - 1 ] ) * 0.22;
-            echo '<div style="position:absolute;left:0;right:0;top:' . $b . '%;height:' . $hh . '%;background:var(--vq-bg);"></div>';
-        }
-        ?>
       </div>
       <div class="vq-sun-glow"></div>
     </div>
@@ -75,32 +85,28 @@ if ( ! function_exists( 'vq_mountain_row' ) ) {
       <div class="vq-grid-floor-fade"></div>
     </div>
 
-    <!-- Pixel Mountain Silhouettes -->
-    <div class="vq-horizon-wrap">
-      <?php
-      vq_mountain_row( 90, 0.25, 0.11, 2, 6,  5, 84, 0.55, 'linear-gradient(180deg,#1A8D85 0%,#21648B 100%)' );
-      vq_mountain_row( 70, 0.33, 0.19, 3, 8,  7, 42, 0.85, 'linear-gradient(180deg,#21648B 0%,#241F60 100%)' );
-      vq_mountain_row( 60, 0.45, 0.23, 3, 11, 8,  0, 1.00, 'linear-gradient(180deg,#241F60 0%,#0A0820 100%)' );
-      ?>
-    </div>
+    <!-- Far mountains on the horizon -->
+    <div class="vq-mtn-far"><?php vq_far_mountains_svg(); ?></div>
+
 
     <canvas id="vq-particles" class="vq-particles"></canvas>
     <div class="vq-hero-vignette"></div>
 
+
     <div class="vq-hero-inner">
 
       <div class="vq-hero-tag">
-        <span class="vq-blink" style="color:var(--vq-quinary)">■</span>
-        <span class="vq-font-mono" style="font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--vq-ink-dim)">Vq-OS v4.0 &nbsp;·&nbsp; Atlanta, GA</span>
+        <span class="vq-blink vq-hero-tag-dot">■</span>
+        <span class="vq-font-mono vq-hero-tag-text">Vq-OS v4.0 &nbsp;·&nbsp; Atlanta, GA</span>
       </div>
 
       <h1 class="vq-hero-title">
-        <span class="vq-hero-brand">VISIONQUEST</span>
-        <span class="vq-hero-main-text" id="vq-line1"><span class="vq-blink" id="vq-cur1" style="color:var(--vq-quinary)">▌</span></span>
+        <span class="hero-text">VISIONQUEST</span>
+        <span class="vq-hero-main-text" id="vq-line1"><span class="vq-blink vq-hero-cur1" id="vq-cur1">▌</span></span>
       </h1>
 
       <p class="vq-hero-sub" id="vq-line2-wrap">
-        <span id="vq-line2"></span><span class="vq-blink" id="vq-cur2" style="color:var(--vq-quarternary);display:none">▌</span>
+        <span id="vq-line2"></span><span class="vq-blink vq-hero-cur2" id="vq-cur2">▌</span>
       </p>
 
       <div class="vq-hero-ctas">
@@ -132,7 +138,7 @@ if ( ! function_exists( 'vq_mountain_row' ) ) {
   <!-- ===================== SERVICES ===================== -->
   <section id="services" class="vq-section">
     <div class="vq-section-inner">
-      <div class="vq-section-head wow fadeInUp">
+      <div class="vq-section-head">
         <div class="vq-kicker"><span style="color:var(--vq-quinary)">&#9656;</span> [01] &mdash; What We Build</div>
         <h2 class="vq-h2">Full-stack capability. Boutique attention.</h2>
         <p class="vq-sub">Six disciplines, one team. We scope, design, build, and ship.</p>
@@ -141,7 +147,7 @@ if ( ! function_exists( 'vq_mountain_row' ) ) {
       <div class="vq-services-grid">
 
         <!-- Agentic AI — featured, spans 2 columns -->
-        <div class="vq-svc vq-svc--featured wow zoomIn">
+        <div class="vq-svc vq-svc--featured">
           <div class="vq-svc-inner vq-svc-inner--featured">
             <div class="vq-svc-blob-1"></div>
             <div class="vq-svc-blob-2"></div>
@@ -171,10 +177,8 @@ if ( ! function_exists( 'vq_mountain_row' ) ) {
             [ '07', 'Digital Marketing',  'SEO, Google Business Profile management, and social media management — all in one. Get found, earn reviews, and stay top-of-feed.',   [ 'SEO', 'Google Business', 'Social Media' ],   'var(--vq-quarternary)', '/seo/'             ],
             [ '08', 'DevOps &amp; Cloud', 'CI/CD, infrastructure-as-code, observability. Ship on Friday without breaking a sweat.',                                         [ 'AWS', 'Docker', 'Terraform' ],           'var(--vq-primary)',     '/services/'        ],
         ];
-        $si = 0;
         foreach ( $services as [ $id, $name, $desc, $tags, $color, $url ] ) {
-            $delay = number_format( 0.1 + $si * 0.1, 1 ) . 's';
-            echo '<div class="vq-svc wow fadeInUp" data-wow-delay="' . $delay . '" style="--svc-color:' . $color . '">';
+            echo '<div class="vq-svc" style="--svc-color:' . $color . '">';
             echo '  <div class="vq-svc-inner">';
             foreach ( [ 'tl', 'tr', 'bl', 'br' ] as $pos ) {
                 echo '<div class="vq-svc-corner vq-svc-corner--' . $pos . '" style="background:' . $color . '"></div>';
@@ -188,7 +192,6 @@ if ( ! function_exists( 'vq_mountain_row' ) ) {
             echo '  <a href="' . esc_url( home_url( $url ) ) . '" class="vq-btn vq-svc-link">Learn more &#8594;</a>';
             echo '  </div>';
             echo '</div>';
-            $si++;
         }
         ?>
 
@@ -202,7 +205,7 @@ if ( ! function_exists( 'vq_mountain_row' ) ) {
 
       </div>
 
-      <div class="vq-section-cta wow fadeInUp">
+      <div class="vq-section-cta" data-gs="up">
         <a href="/get-started" class="vq-btn vq-btn--primary">&#9658; Get Started</a>
         <a href="/contact" class="vq-btn">Contact Us</a>
       </div>
@@ -217,7 +220,7 @@ if ( ! function_exists( 'vq_mountain_row' ) ) {
       <div class="vq-ai-grid">
 
         <!-- Left: copy -->
-        <div class="wow fadeInLeft">
+        <div data-gs="left">
           <div class="vq-ai-badge">
             <span class="vq-blink" style="color:var(--vq-quinary)">&#9679;</span>
             <span>AI EVANGELIST &middot; ATLANTA</span>
@@ -252,7 +255,7 @@ if ( ! function_exists( 'vq_mountain_row' ) ) {
         </div>
 
         <!-- Right: live agent mesh terminal -->
-        <div class="vq-ai-panel wow fadeInRight">
+        <div class="vq-ai-panel" data-gs="right">
           <div class="vq-ai-panel-head">
             <div style="display:flex;gap:6px;align-items:center">
               <span style="width:10px;height:10px;background:#ff5f56;display:inline-block"></span>
@@ -312,7 +315,7 @@ if ( ! function_exists( 'vq_mountain_row' ) ) {
   <!-- ===================== PROCESS ===================== -->
   <section id="process" class="vq-section vq-section--dark-grad">
     <div class="vq-section-inner">
-      <div class="vq-section-head wow fadeInUp">
+      <div class="vq-section-head">
         <div class="vq-kicker"><span style="color:var(--vq-quinary)">&#9656;</span> [02] &mdash; Our Process</div>
         <h2 class="vq-h2">Four stages. No surprises.</h2>
         <p class="vq-sub">The same rhythm for a $10k landing page and a $500k platform. It just scales.</p>
@@ -325,21 +328,18 @@ if ( ! function_exists( 'vq_mountain_row' ) ) {
             [ '03', 'Build',    'Sprints with weekly demos. Staging access from day one.',                        75  ],
             [ '04', 'Launch',   'QA, monitoring, handoff docs. We stick around.',                                100  ],
         ];
-        $pi = 0;
         foreach ( $process_steps as [ $n, $t, $d, $pct ] ) {
-            $pdelay = number_format( $pi * 0.15, 2 ) . 's';
-            echo '<div class="vq-process-step wow fadeInUp" data-wow-delay="' . $pdelay . '">';
+            echo '<div class="vq-process-step">';
             echo '  <div class="vq-process-num">' . $n . '</div>';
             echo '  <div class="vq-process-bar"><div class="vq-process-fill" style="width:' . $pct . '%"></div></div>';
             echo '  <h3 class="vq-process-title">' . $t . '</h3>';
             echo '  <p class="vq-process-desc">' . $d . '</p>';
             echo '</div>';
-            $pi++;
         }
         ?>
       </div>
 
-      <div class="vq-section-cta wow fadeInUp">
+      <div class="vq-section-cta" data-gs="up">
         <a href="/get-started" class="vq-btn vq-btn--primary">&#9658; Get Started</a>
         <a href="/contact" class="vq-btn">Contact Us</a>
       </div>
@@ -349,7 +349,7 @@ if ( ! function_exists( 'vq_mountain_row' ) ) {
   <!-- ===================== WORK ===================== -->
   <section id="work" class="vq-section">
     <div class="vq-section-inner">
-      <div class="vq-section-head wow fadeInUp">
+      <div class="vq-section-head">
         <div class="vq-kicker"><span style="color:var(--vq-quinary)">&#9656;</span> [03] &mdash; Recent Work</div>
         <h2 class="vq-h2">Our work</h2>
         <p class="vq-sub">A slice of what we've shipped for clients across the Southeast and beyond.</p>
@@ -387,9 +387,8 @@ if ( ! function_exists( 'vq_mountain_row' ) ) {
 
             $thumb_url = get_the_post_thumbnail_url( get_the_ID(), 'medium_large' );
             $num_str   = str_pad( $wi + 1, 2, '0', STR_PAD_LEFT );
-            $wdelay    = number_format( $wi * 0.1, 1 ) . 's';
         ?>
-        <a href="<?php the_permalink(); ?>" class="vq-work-card wow fadeInUp" data-wow-delay="<?php echo $wdelay; ?>">
+        <a href="<?php the_permalink(); ?>" class="vq-work-card">
           <div class="vq-work-img<?php echo $thumb_url ? ' vq-work-img--photo' : ' ph'; ?>">
             <?php if ( $thumb_url ) : ?>
               <img src="<?php echo esc_url( $thumb_url ); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>">
@@ -414,7 +413,7 @@ if ( ! function_exists( 'vq_mountain_row' ) ) {
         wp_reset_postdata();
         ?>
       </div>
-      <div class="vq-work-footer vq-section-cta">
+      <div class="vq-work-footer vq-section-cta" data-gs="up">
         <a href="/resume" class="vq-btn">View R&eacute;sum&eacute;</a>
         <a href="/get-started" class="vq-btn vq-btn--primary">&#9658; Get Started</a>
         <a href="<?php echo esc_url( get_post_type_archive_link( 'portfolio' ) ?: home_url( '/portfolio' ) ); ?>" class="vq-btn">View All Work &#8594;</a>
@@ -426,7 +425,7 @@ if ( ! function_exists( 'vq_mountain_row' ) ) {
   <section id="pegasus" class="vq-section">
     <div class="vq-section-inner">
       <div class="vq-pegasus-card">
-        <div class="vq-pegasus-left wow fadeInLeft">
+        <div class="vq-pegasus-left" data-gs="left">
           <div class="vq-font-pixel" style="font-size:10px;color:var(--vq-quinary);letter-spacing:.12em;margin-bottom:16px">&#9733; FEATURED PRODUCT</div>
           <h2 style="font-size:52px;margin:0 0 16px;font-weight:700;letter-spacing:-0.02em;color:var(--vq-ink)">Pegasus Theme</h2>
           <p style="font-size:16px;color:var(--vq-ink-dim);line-height:1.6;margin:0 0 24px;max-width:480px">The WordPress + Bootstrap 5 theme we built and open-sourced. Hundreds of sites run on it. Suite of plugins, active community, free forever.</p>
@@ -436,7 +435,7 @@ if ( ! function_exists( 'vq_mountain_row' ) ) {
             <a href="/contact" class="vq-btn" style="font-size:9px">Contact Us</a>
           </div>
         </div>
-        <div class="vq-pegasus-right wow fadeInRight">
+        <div class="vq-pegasus-right" data-gs="right">
           <div class="ph vq-pegasus-img"><img src="https://visionquestdevelopment.com/wp-content/uploads/2025/06/pegasus.png" alt="Pegasus Horse"></div>
           <div class="vq-pegasus-stats">
             <div>
@@ -459,7 +458,7 @@ if ( ! function_exists( 'vq_mountain_row' ) ) {
 
   <!-- ===================== CTA / CONTACT ===================== -->
   <section id="contact" class="vq-cta-wrap">
-    <div class="vq-cta-inner wow fadeInUp">
+    <div class="vq-cta-inner" data-gs="up">
       <div class="vq-font-pixel" style="font-size:12px;color:var(--vq-quinary);letter-spacing:.1em;margin-bottom:24px">&#9658; PRESS START</div>
       <h2 class="vq-cta-title">
         Ready to start<br>
@@ -469,17 +468,17 @@ if ( ! function_exists( 'vq_mountain_row' ) ) {
         Book a 30-minute discovery call. We'll walk through your goals, give you a realistic scope, and you decide where to go from there.
       </p>
       <div class="vq-start-steps">
-        <div class="vq-start-step wow fadeInUp" data-wow-delay="0.1s">
+        <div class="vq-start-step">
           <div class="vq-font-pixel" style="font-size:11px;color:var(--vq-quinary)">01</div>
           <div style="font-size:15px;font-weight:600;margin-top:10px;color:var(--vq-ink)">Tell us your idea</div>
           <div style="font-size:13px;color:var(--vq-ink-dim);margin-top:4px">Quick form or a 30-min call.</div>
         </div>
-        <div class="vq-start-step wow fadeInUp" data-wow-delay="0.2s">
+        <div class="vq-start-step">
           <div class="vq-font-pixel" style="font-size:11px;color:var(--vq-quinary)">02</div>
           <div style="font-size:15px;font-weight:600;margin-top:10px;color:var(--vq-ink)">Get a plan + quote</div>
           <div style="font-size:13px;color:var(--vq-ink-dim);margin-top:4px">Within 3 business days.</div>
         </div>
-        <div class="vq-start-step wow fadeInUp" data-wow-delay="0.3s">
+        <div class="vq-start-step">
           <div class="vq-font-pixel" style="font-size:11px;color:var(--vq-quinary)">03</div>
           <div style="font-size:15px;font-weight:600;margin-top:10px;color:var(--vq-ink)">We build &amp; ship</div>
           <div style="font-size:13px;color:var(--vq-ink-dim);margin-top:4px">Weekly demos, staging access.</div>
@@ -621,8 +620,8 @@ if ( ! function_exists( 'vq_mountain_row' ) ) {
 
   if (line1El) {
     typewriter(line1El, 'If you can dream it, we can build it.', 45, function () {
-      if (cur1) cur1.style.display = 'none';
-      if (cur2) cur2.style.display = 'inline';
+      if (cur1) cur1.classList.add('is-off');
+      if (cur2) cur2.classList.add('is-on');
       if (line2El) typewriter(line2El, 'Software development in Atlanta.', 35);
     });
   }
@@ -632,7 +631,8 @@ if ( ! function_exists( 'vq_mountain_row' ) ) {
   if (sfCanvas) {
     var sfCtx = sfCanvas.getContext('2d');
     var sfW, sfH, stars;
-    var sfColors = ['#8BC644','#2BB673','#1A8D85','#E9E6FF','#21648B'];
+    var sfCss    = getComputedStyle(sfCanvas);
+    var sfColors = ['--vqh-star-1','--vqh-star-2','--vqh-star-3','--vqh-star-4','--vqh-star-5'].map(function (v) { return sfCss.getPropertyValue(v).trim() || '#FFFFFF'; });
 
     function initStars() {
       sfW = sfCanvas.width  = sfCanvas.offsetWidth;
@@ -674,7 +674,8 @@ if ( ! function_exists( 'vq_mountain_row' ) ) {
   if (ptCanvas) {
     var ptCtx = ptCanvas.getContext('2d');
     var ptW, ptH, parts;
-    var ptColors = ['#8BC644','#2BB673','#1A8D85'];
+    var ptCss    = getComputedStyle(ptCanvas);
+    var ptColors = ['--vqh-particle-1','--vqh-particle-2','--vqh-particle-3'].map(function (v) { return ptCss.getPropertyValue(v).trim() || '#8BC644'; });
 
     function initParts() {
       ptW = ptCanvas.width  = ptCanvas.offsetWidth;

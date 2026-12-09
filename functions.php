@@ -64,7 +64,9 @@
 			wp_enqueue_script( 'lightbox_js', get_stylesheet_directory_uri() . '/js/lightbox.min.js', array( 'jquery' ), filemtime( get_stylesheet_directory() . '/js/lightbox.min.js' ), true );
 		}
 
-		wp_enqueue_script( 'visionquest_custom_js', get_stylesheet_directory_uri() . '/js/pegasus_custom.js', array(), '', true );
+		// js/pegasus_custom.js also holds the homepage + page-header GSAP effects (moved from
+		// assets/js/vq-home-gsap.js and assets/js/vq-page-headers.js), so it must load after GSAP.
+		wp_enqueue_script( 'visionquest_custom_js', get_stylesheet_directory_uri() . '/js/pegasus_custom.js', array( 'jquery', 'gsap-js', 'gsap-scrolltrigger' ), (string) filemtime( get_stylesheet_directory() . '/js/pegasus_custom.js' ), true );
 		
 		if(is_page( '211' ) || is_category() ) wp_enqueue_script( 'classie_custom_js', get_stylesheet_directory_uri() . '/js/classie.js', array(), '', true );
 		if(is_page( '211' ) || is_category() ) wp_enqueue_script('pegasus_custom_blog_js', get_stylesheet_directory_uri() .'/js/blog-js.js', array('jquery'), false, true);
@@ -488,6 +490,15 @@
 		/* ========================================================================
 	=================Enqueue Animate.CSS and WOW.js ==============================
 	========================================================================*/
+	/**
+	 * Homepage = front page or the 2026 home template. It uses GSAP ScrollTrigger for its section
+	 * content instead of WOW.js. WOW.js + animate.css stay enqueued everywhere because the shared
+	 * header Contact button (wow tada) still uses them.
+	 */
+	function vq_is_gsap_home() {
+		return is_front_page() || is_page_template( 'tpl_twentysix_home.php' );
+	}
+
 	add_action( 'wp_enqueue_scripts', 'sk_enqueue_scripts' );
 	function sk_enqueue_scripts() {
 
@@ -495,6 +506,26 @@
 
 		wp_enqueue_script( 'wow', get_stylesheet_directory_uri() . '/js/wow.min.js', array(), '', true );
 
+	}
+
+	/* ================================================================
+	   PER-PAGE SMALL HEADERS (Pegasus "Additional header" > Header Content)
+	   Pages whose Additional Header is "sml-header" and whose Header Content
+	   contains a .vq-ph block get body.vq-ph-active. The GSAP entrance JS lives in
+	   js/pegasus_custom.js (enqueued site-wide after GSAP) and no-ops when there is no .vq-ph.
+	   CSS lives in style.css (PAGE HEADERS block).
+	================================================================ */
+	function vq_page_has_ph( $post_id = 0 ) {
+		if ( ! is_singular() ) { return false; }
+		$post_id = $post_id ? $post_id : get_queried_object_id();
+		if ( ! $post_id || 'sml-header' !== get_post_meta( $post_id, 'pegasus_page_header_select', true ) ) { return false; }
+		return false !== strpos( (string) get_post_meta( $post_id, 'pegasus_page_header_wysiwyg', true ), 'vq-ph' );
+	}
+
+	add_filter( 'body_class', 'vq_page_header_body_class' );
+	function vq_page_header_body_class( $classes ) {
+		if ( vq_page_has_ph() ) { $classes[] = 'vq-ph-active'; }
+		return $classes;
 	}
 
 	//* Enqueue script to activate WOW.js
