@@ -488,6 +488,15 @@
 		/* ========================================================================
 	=================Enqueue Animate.CSS and WOW.js ==============================
 	========================================================================*/
+	/**
+	 * Homepage = front page or the 2026 home template. It uses GSAP ScrollTrigger for its section
+	 * content instead of WOW.js. WOW.js + animate.css stay enqueued everywhere because the shared
+	 * header Contact button (wow tada) still uses them.
+	 */
+	function vq_is_gsap_home() {
+		return is_front_page() || is_page_template( 'tpl_twentysix_home.php' );
+	}
+
 	add_action( 'wp_enqueue_scripts', 'sk_enqueue_scripts' );
 	function sk_enqueue_scripts() {
 
@@ -495,6 +504,37 @@
 
 		wp_enqueue_script( 'wow', get_stylesheet_directory_uri() . '/js/wow.min.js', array(), '', true );
 
+	}
+
+	/* ========================================================================
+	=================== Homepage GSAP: core + ScrollTrigger + CSS + JS ==========
+	========================================================================*/
+	add_action( 'wp_enqueue_scripts', 'vq_enqueue_home_gsap', 20 );
+	function vq_enqueue_home_gsap() {
+		if ( ! vq_is_gsap_home() ) { return; }
+
+		// GSAP core + ScrollTrigger (same CDN build the theme already registers as gsap-js / gsap-scrolltrigger
+		// in pegasus_child_bootstrap_js(); registered here too in case that changes).
+		if ( ! wp_script_is( 'gsap-js', 'registered' ) ) {
+			wp_register_script( 'gsap-js', 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.2/gsap.min.js', array(), null, true );
+		}
+		if ( ! wp_script_is( 'gsap-scrolltrigger', 'registered' ) ) {
+			wp_register_script( 'gsap-scrolltrigger', 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.2/ScrollTrigger.min.js', array( 'gsap-js' ), null, true );
+		}
+		wp_enqueue_script( 'gsap-js' );
+		wp_enqueue_script( 'gsap-scrolltrigger' );
+
+		$css = '/assets/css/vq-home-gsap.css';
+		wp_enqueue_style( 'vq-home-gsap', get_stylesheet_directory_uri() . $css, array( 'child-style' ), filemtime( get_stylesheet_directory() . $css ) );
+
+		$js = '/assets/js/vq-home-gsap.js';
+		wp_enqueue_script(
+			'vq-home-gsap',
+			get_stylesheet_directory_uri() . $js,
+			array( 'gsap-js', 'gsap-scrolltrigger' ),
+			filemtime( get_stylesheet_directory() . $js ),
+			array( 'in_footer' => true, 'strategy' => 'defer' )
+		);
 	}
 
 	//* Enqueue script to activate WOW.js
