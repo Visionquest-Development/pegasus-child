@@ -3330,8 +3330,9 @@ a.vq-contact-block-value:hover {
 
 /* ---------- SERVICES: synthwave grid floor + icon row ---------- */
 .vq-ph--services {
-  --ph-accent:   #2BB673;
-  --ph-glow:     rgba(33,100,139,.35);
+  --ph-accent:   #5AA9FF; /* brand blue #21648B, lightened to read on the navy sky */
+  --ph-glow:     rgba(33,100,139,.45);
+  --ph-grad:     linear-gradient(to right, #3D86E0, #5AA9FF, #9CCBFF);
   min-height: 440px;
 }
 .vq-ph--services .vq-ph-inner {
@@ -3387,28 +3388,30 @@ a.vq-contact-block-value:hover {
   align-items: center;
   gap: 10px;
   padding: 10px 16px;
-  border: 1px solid rgba(0,194,255,.45);
+  border: 1px solid rgba(90,169,255,.5);
   background: rgba(10,8,32,.65);
   font-family: var(--font-pixel, monospace);
   font-size: 10px;
   letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--ph-ink);
-  box-shadow: inset 0 0 14px rgba(0,194,255,.12);
+  box-shadow: inset 0 0 14px rgba(90,169,255,.14);
 }
 .vq-ph-icon-glyph { font-family: var(--font-sans, sans-serif); font-size: 16px; color: #8BC644; }
 
-/* ---------- DESIGN: magenta pen / bezier wireframe ---------- */
+/* ---------- DESIGN: purple pen / bezier wireframe ---------- */
 .vq-ph--design {
-  --ph-accent: #F25CD0;
-  --ph-glow:   rgba(194,24,155,.30);
-  --ph-grad:   linear-gradient(to right, #B57CFF, #F25CD0, #FF8FE6);
+  --ph-accent:  #A98BFF;
+  --ph-glow:    rgba(123,63,228,.38);
+  --ph-grad:    linear-gradient(to right, #7B3FE4, #A07CFF, #D3C4FF);
+  --ph-motif-a: #9B6BFF;
+  --ph-motif-b: #7B3FE4;
 }
 .vq-ph-motif--bezier::before {          /* bounding-box wireframe */
   content: '';
   position: absolute;
   left: 18px; top: 28px; right: 18px; bottom: 28px;
-  border: 1px dashed rgba(242,92,208,.35);
+  border: 1px dashed rgba(169,139,255,.4);
 }
 .vq-ph-motif--bezier::after {           /* handle bar through the middle anchor */
   content: '';
@@ -3424,11 +3427,11 @@ a.vq-contact-block-value:hover {
   height: 160px;
   border: 3px solid transparent;
   border-radius: 50%;
-  -webkit-filter: drop-shadow(0 0 6px rgba(242,92,208,.7));
-          filter: drop-shadow(0 0 6px rgba(242,92,208,.7));
+  -webkit-filter: drop-shadow(0 0 6px rgba(155,107,255,.8));
+          filter: drop-shadow(0 0 6px rgba(155,107,255,.8));
 }
-.vq-ph-curve--a { left: 30px;  border-top-color: #F25CD0; border-left-color: #F25CD0; transform: rotate(45deg); }
-.vq-ph-curve--b { left: 200px; border-bottom-color: #C2189B; border-right-color: #C2189B; transform: rotate(45deg); }
+.vq-ph-curve--a { left: 30px;  border-top-color: var(--ph-motif-a); border-left-color: var(--ph-motif-a); transform: rotate(45deg); }
+.vq-ph-curve--b { left: 200px; border-bottom-color: var(--ph-motif-b); border-right-color: var(--ph-motif-b); transform: rotate(45deg); }
 .vq-ph-node {
   position: absolute;
   width: 12px; height: 12px;
@@ -3453,7 +3456,7 @@ a.vq-contact-block-value:hover {
   position: absolute;
   left: 362px; top: 92px;
   width: 26px; height: 26px;
-  background: linear-gradient(135deg, #FF8FE6, #C2189B);
+  background: linear-gradient(135deg, #D3C4FF, #7B3FE4);
   clip-path: polygon(50% 100%, 0 30%, 30% 0, 70% 0, 100% 30%);
   transform: rotate(180deg);
 }
@@ -3553,19 +3556,21 @@ a.vq-contact-block-value:hover {
 .vq-ph-motif--tiles .vq-ph-tile:nth-child(2),
 .vq-ph-motif--tiles .vq-ph-tile:nth-child(6) { border-color: rgba(194,24,155,.65); }
 
-/* ---------- RESUME: player-profile timeline ---------- */
+/* ---------- RESUME: player-profile timeline (brand green) ---------- */
 .vq-ph--resume {
-  --ph-accent: #FFB547;
-  --ph-glow:   rgba(255,154,46,.24);
-  --ph-grad:   linear-gradient(to right, #FF9A2E, #FFC24D, #FFE14D);
+  --ph-accent:  #2BB673;
+  --ph-glow:    rgba(43,182,115,.28);
+  --ph-grad:    linear-gradient(to right, #1E9C62, #2BB673, #45CE86);
+  --ph-motif-a: #2BB673;
+  --ph-motif-b: #45CE86;
 }
 .vq-ph-motif--timeline { height: 150px; }
 .vq-ph-motif--timeline .vq-ph-tl-line {
   position: absolute;
   left: 0; right: 0; top: 44px;
   height: 2px;
-  background: linear-gradient(to right, #FF9A2E, #FFE14D);
-  box-shadow: 0 0 12px rgba(255,180,71,.6);
+  background: linear-gradient(to right, var(--ph-motif-a), var(--ph-motif-b));
+  box-shadow: 0 0 12px rgba(43,182,115,.6);
   transform-origin: 0 50%;
 }
 .vq-ph-tl {
@@ -3586,11 +3591,11 @@ a.vq-contact-block-value:hover {
 .vq-ph-motif--timeline .vq-ph-tl-node {
   width: 24px; height: 24px;
   background: #0A0820;
-  border: 3px solid #FFB547;
+  border: 3px solid var(--ph-motif-b);
   transform: rotate(45deg);
-  box-shadow: 0 0 12px rgba(255,180,71,.55);
+  box-shadow: 0 0 12px rgba(43,182,115,.55);
 }
-.vq-ph-tl-item:first-child .vq-ph-tl-node { background: #FFE14D; }
+.vq-ph-tl-item:first-child .vq-ph-tl-node { background: var(--ph-motif-a); }
 .vq-ph-motif--timeline .vq-ph-tl-label {
   margin-top: 18px;
   font-family: var(--font-pixel, monospace);
@@ -3598,14 +3603,14 @@ a.vq-contact-block-value:hover {
   line-height: 1.4;
   letter-spacing: .08em;
   text-transform: uppercase;
-  color: #FFD9A0;
+  color: #9FE3BE;
 }
 
 /* ---------- GET STARTED: small sun on the horizon ---------- */
 .vq-ph--get-started {
   --ph-accent: #FFE14D;
   --ph-glow:   rgba(255,154,46,.26);
-  --ph-grad:   linear-gradient(to right, #FFE14D, #FF9A2E, #F25CD0);
+  --ph-grad:   linear-gradient(to right, #FFE14D, #FFBB3D, #FF9A2E);
 }
 .vq-ph--get-started .vq-ph-kicker-text { color: #FFE14D; }
 .vq-ph-motif--sun { overflow: hidden; }

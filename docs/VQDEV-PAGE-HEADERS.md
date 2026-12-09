@@ -31,11 +31,11 @@ vagrant ssh -c "cd /srv/www/visionquest/public_html && wp post meta update 3091 
 
 | Page | ID | URL | Modifier | Accent | Motif | Kicker |
 |---|---|---|---|---|---|---|
-| Services | 3091 | `/services/` | `.vq-ph--services` | brand gradient / green | synthwave grid floor + icon row | SERVICES |
-| Design | 2517 | `/design/` | `.vq-ph--design` | magenta | pen / bezier wireframe | SERVICES / DESIGN |
+| Services | 3091 | `/services/` | `.vq-ph--services` | brand blue #5AA9FF | synthwave grid floor + icon row | SERVICES |
+| Design | 2517 | `/design/` | `.vq-ph--design` | purple (violet #7B3FE4, lavender) | pen / bezier wireframe | SERVICES / DESIGN |
 | Development | 69 | `/web-development/` | `.vq-ph--development` | green / lime | terminal with typing line | SERVICES / DEVELOPMENT |
 | Portfolio | 131 | `/portfolio/` | `.vq-ph--portfolio` | cyan | framed window tiles | RECENT WORK |
-| Résumé | 73 | `/resume/` | `.vq-ph--resume` | orange-yellow | timeline | PLAYER 1 PROFILE |
+| Résumé | 73 | `/resume/` | `.vq-ph--resume` | brand green #2BB673 | timeline | PLAYER 1 PROFILE |
 | Get Started | 2610 | `/get-started/` | `.vq-ph--get-started` | yellow-orange sun | small sun on the horizon | PRESS START |
 | Contact | 75 | `/contact/` | `.vq-ph--contact` | teal | radar pulse | GET IN TOUCH |
 
