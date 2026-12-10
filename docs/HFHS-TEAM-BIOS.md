@@ -82,10 +82,32 @@ Headshot: `headshots-web/laura-johnson.jpg`.
 <p>If you have a project in mind, I'd love to help you get it scheduled and coordinated. Reach out anytime!</p>
 ```
 
+## Josh Dietz (General Handyman)
+
+Source: Laura Johnson's email of Dec 8 2026 ("Here's another bio for Joshua Dietz. Headshot coming at a later date."), attachment "Joshua Dietz bio.docx". Her wording is kept as written.
+Entered in the local database as Pegasus Staff entry ID 117, title "Josh D." (matching the "Josh H." / "Matt C." style), role "General Handyman" (from his bio), menu order 5 (after Matt C.). No headshot yet, so the card shows the "J" monogram.
+
+```html
+<p>Hey everyone, my name is Josh C. Dietz, and I'm a general handyman at Hart Family of Home Services. I grew up in Douglasville, but I now live in Dallas. I wanted to work with my hands, and I found this company on Indeed.</p>
+<p>I love this kind of work because I get to work with my hands and be outside, and it's all good knowledge to have in the future. My favorite kind of job is most likely painting. If I were a tool on our trailer, I'd be the leaf blower, so I can blow away all of my problems. I'd describe our culture in three words: hardworking, dependable, and, in the best way, a little unhinged. I'm still fairly new, but my proudest project so far was ripping up and replacing a rotten deck.</p>
+<p>Outside of work, I enjoy hanging out with friends, playing video games, and going to the soccer field. I really like heights and animals. I'm grateful for my family: my dad and mom, Greg and Michelle, my older sister Kelsey, and my younger brother Ryan, plus my dogs, Brandi and Bella. My favorite food is pizza with extra cheese!</p>
+```
+
+## Sam Crisp (Crew Lead)
+
+Source: Laura Johnson's email of Dec 10 2026 ("Here's another bio for Sam Crisp. Headshot coming at a later date."), attachment "Sam Crisp bio.docx". Her wording is kept as written (including "handy man" as two words).
+Entered in the local database on the existing Pegasus Staff entry ID 81: title changed from "Sam" to "Sam C." (matching the "Josh D." / "Matt C." style), role changed from "Handyman" to "Crew Lead" (from his bio). No headshot yet, so the card shows the "S" monogram.
+
+```html
+<p>Hey everyone, my name is Sam Crisp, and I'm a crew lead at Hart Family of Home Services. I've lived most of my life 30 minutes north of Charlotte, NC, in a town called Mooresville, and I moved to Dallas in 2025. My dad has done concrete work since the 90s, and I grew up occasionally helping him. In my early 20s, I followed a friend to install granite countertops, where I worked with a lot of builders and became intrigued with their vast knowledge and skills in overall residential construction. From there, I decided I would explore other avenues in residential construction to become more of a handy man.</p>
+<p>I joined HFHS because of the crew. There's not a group of workers I've gotten along better with. My favorite kind of job is carpentry, specifically anything that has to do with a deck or framing. Wood is easy to work with, easy to cut, you don't have to be gentle with it, and mistakes are more affordable to fix compared to other materials. If I were a tool on our trailer, I'd be a grinder, because it'll cut through anything. I'd describe our culture in three words: relaxed, spontaneous, and humorous. My proudest project with us is Jan's Walkway.</p>
+<p>Outside of work, I love spending time with my family. I'm also a competitive pool player, and I play guitar. I have a wife, a baby, and 2 step kids. One fun fact about me: I'm hardly seen but greatly missed (hardly seen because I'm short). My favorite food is gumbo.</p>
+```
+
 ## Still missing from Laura
 
-- Sam Crisp: bio and headshot
-- Josh Dietz: bio and headshot
+- Sam Crisp: headshot (bio received Dec 10 and entered)
+- Josh Dietz: headshot (bio received Dec 8 and entered)
 - Matt Cobb: headshot
 - Josh Hart: formal headshot (optional)
 
