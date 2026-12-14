@@ -288,6 +288,13 @@ function vqdev_toast_get_menu_data( $skip_menus = array( 'Retail' ), $hide_oos =
 
 	$api = $result['data'];
 
+	// Website visibility and order come from Settings > Toast Menus (vqdev-toast).
+	// Without that plugin version, keep the old hardcoded Retail skip.
+	if ( function_exists( 'vqdev_toast_filter_menus' ) ) {
+		$api['menus'] = vqdev_toast_filter_menus( $api['menus'] );
+		$skip_menus   = array_diff( $skip_menus, array( 'Retail' ) );
+	}
+
 	$mod_groups  = array();
 	$mod_options = array();
 
