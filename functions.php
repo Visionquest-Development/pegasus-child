@@ -685,6 +685,17 @@
 	}
 
 	/**
+	 * List both locations on Settings > Toast Menus (vqdev-toast plugin).
+	 */
+	add_filter( 'vqdev_toast_menu_settings_restaurants', function () {
+		$restaurants = array();
+		foreach ( vqdev_toast_mabella_restaurants() as $location ) {
+			$restaurants[ $location['guid'] ] = $location['name'];
+		}
+		return $restaurants;
+	} );
+
+	/**
 	 * Run a callback with the Toast "current restaurant" temporarily overridden.
 	 *
 	 * The vqdev-toast client reads the restaurant GUID from the
@@ -856,6 +867,13 @@
 		}
 
 		$api = $result['data'];
+
+		// Website visibility and order come from Settings > Toast Menus (vqdev-toast).
+		// Without that plugin version, keep the old hardcoded Retail skip.
+		if ( function_exists( 'vqdev_toast_filter_menus' ) ) {
+			$api['menus'] = vqdev_toast_filter_menus( $api['menus'] );
+			$skip_menus   = array_diff( $skip_menus, array( 'Retail' ) );
+		}
 
 		// Build lookup maps for modifier resolution.
 		$mod_groups  = array();
