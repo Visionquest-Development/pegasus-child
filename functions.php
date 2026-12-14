@@ -1016,6 +1016,11 @@
 			}
 		}
 
+		// Website visibility and order come from Settings > Toast Menus (vqdev-toast).
+		if ( function_exists( 'vqdev_toast_filter_menus' ) ) {
+			$raw_menus = vqdev_toast_filter_menus( $raw_menus );
+		}
+
 		foreach ( $raw_menus as $menu ) {
 			$menu_name = $menu['name'] ?? 'Menu';
 			if ( in_array( strtolower( $menu_name ), $skip_lower, true ) || vqdev_toast_is_hidden( $menu ) ) {
