@@ -1,6 +1,6 @@
 {
   "restaurant_name": "Mix Market",
-  "updated": "2026-08-03",
+  "updated": "2026-12-17",
   "tabs": [
     {
       "id": "pizzas",
@@ -27,7 +27,7 @@
             {
               "name": "Mix Deluxe",
               "description": "Pepperoni, Italian sausage, mushroom, caramelized onions, tomato sauce, Grande whole milk shredded mozzarella",
-              "price": "18",
+              "price": "19",
               "badges": [],
               "spicy_level": 0,
               "extras": []
@@ -35,7 +35,7 @@
             {
               "name": "All the Meats",
               "description": "Pepperoni, Italian sausage, ham, bacon, tomato sauce, Grande whole milk shredded mozzarella",
-              "price": "18",
+              "price": "19",
               "badges": [],
               "spicy_level": 0,
               "extras": []
@@ -49,8 +49,8 @@
               "extras": []
             },
             {
-              "name": "Chicken Pesto",
-              "description": "EVOO, basil pesto, roasted tomatoes, fresh mozzarella, mushrooms",
+              "name": "Chicken Bacon Ranch",
+              "description": "Shredded chicken, smoked bacon, and ranch",
               "price": "18",
               "badges": [],
               "spicy_level": 0,
@@ -93,10 +93,32 @@
               "extras": []
             },
             {
-              "name": "Nutella and Strawberry",
-              "description": "Fresh strawberry, Nutella, powdered sugar",
-              "price": "15",
-              "badges": ["V"],
+              "name": "Hot Honey Pepperoni & Sausage",
+              "description": "Tomato sauce, Italian sausage, pepperoni, mozzarella, hot honey drizzle",
+              "price": "18",
+              "badges": [],
+              "spicy_level": 0,
+              "extras": []
+            }
+          ]
+        },
+        {
+          "title": "Calzones",
+          "note": "",
+          "items": [
+            {
+              "name": "Spinach & Ricotta Calzone",
+              "description": "Spinach, ricotta, and mozzarella",
+              "price": "16",
+              "badges": [],
+              "spicy_level": 0,
+              "extras": []
+            },
+            {
+              "name": "Cece's Calzone",
+              "description": "Tomato sauce, mozzarella, pepperoni, ham, and Italian sausage",
+              "price": "16",
+              "badges": [],
               "spicy_level": 0,
               "extras": []
             }
@@ -182,11 +204,11 @@
           "note": "",
           "items": [
             {
-              "name": "Jalapeño Poppers",
-              "description": "Stuffed with cream cheese and striped with hot honey",
+              "name": "Southwest Chicken Eggrolls",
+              "description": "Chipotle ranch sauce",
               "price": "11",
-              "badges": ["V"],
-              "spicy_level": 1,
+              "badges": [],
+              "spicy_level": 0,
               "extras": []
             },
             {
@@ -276,7 +298,7 @@
           "items": [
             {
               "name": "Flank Steak",
-              "description": "Pico de gallo, Monterey Jack cheese, cilantro, salsa verde",
+              "description": "Citrus marinaded flank steak, pickled red onion, fresh cilantro, and cotija cheese",
               "price": "16",
               "badges": [],
               "spicy_level": 0,
@@ -284,8 +306,8 @@
             },
             {
               "name": "Blackened Shrimp",
-              "description": "Red cabbage, pico de gallo, avocado, Monterey Jack cheese, housemade sriracha mayo",
-              "price": "15",
+              "description": "Red cabbage, pickled red onion, corn and tomato pico, cilantro, cotija cheese, and chipotle aioli",
+              "price": "16",
               "badges": [],
               "spicy_level": 1,
               "extras": []
@@ -306,7 +328,7 @@
             {
               "name": "Chicken",
               "description": "Flour tortilla, shredded chicken, Monterey Jack & cheddar cheese, pico de gallo, sour cream",
-              "price": "16",
+              "price": "17",
               "badges": [],
               "spicy_level": 0,
               "extras": []
@@ -314,7 +336,7 @@
             {
               "name": "Steak",
               "description": "Flour tortilla, grilled flank steak, Monterey Jack & cheddar cheese, grilled onion, salsa verde, sour cream",
-              "price": "17",
+              "price": "18",
               "badges": [],
               "spicy_level": 1,
               "extras": []
@@ -335,7 +357,7 @@
             {
               "name": "Hot Italian Melt",
               "description": "Spicy soppressata, ham, pepperoni, marinated peppers, provolone, arugula, roasted garlic & red pepper aioli on a baguette",
-              "price": "15",
+              "price": "16",
               "badges": [],
               "spicy_level": 2,
               "extras": []
@@ -343,15 +365,15 @@
             {
               "name": "Pesto Chicken Wrap",
               "description": "Grilled chicken, basil pesto, fresh mozzarella, roasted tomatoes",
-              "price": "14",
+              "price": "15",
               "badges": [],
               "spicy_level": 0,
               "extras": []
             },
             {
-              "name": "Chicken Fried BLT",
-              "description": "Crunchy fried chicken breast, bacon, lettuce, tomato, citrus mayo",
-              "price": "14",
+              "name": "Chicken Caesar Wrap",
+              "description": "Grilled chicken, romaine lettuce, Caesar dressing, flour tortilla",
+              "price": "15",
               "badges": [],
               "spicy_level": 0,
               "extras": []
@@ -396,7 +418,7 @@
             {
               "name": "The American",
               "description": "Crispy romaine lettuce, carrots, red cabbage, cucumber, grape tomatoes, shredded cheddar & Jack cheese, chopped bacon, croutons, house-made ranch dressing",
-              "price": "13",
+              "price": "14",
               "badges": [],
               "spicy_level": 0,
               "extras": []
@@ -404,15 +426,7 @@
             {
               "name": "Greek Salad",
               "description": "Chopped romaine, kalamata olives, grape tomato, cucumber, sliced red onion, bell pepper, crumbled feta cheese, classic Greek dressing",
-              "price": "14",
-              "badges": ["V"],
-              "spicy_level": 0,
-              "extras": []
-            },
-            {
-              "name": "The Uptown Chopped",
-              "description": "Crispy romaine, radicchio, chickpeas, tomato, parmesan cheese, lemon-shallot vinaigrette",
-              "price": "14",
+              "price": "15",
               "badges": ["V"],
               "spicy_level": 0,
               "extras": []
@@ -420,7 +434,7 @@
             {
               "name": "Classic Caesar",
               "description": "Romaine lettuce, cracked black pepper, croutons, shaved parmesan, creamy Caesar dressing",
-              "price": "13",
+              "price": "14",
               "badges": ["V"],
               "spicy_level": 0,
               "extras": []
@@ -428,7 +442,7 @@
             {
               "name": "Soup & Salad Combo",
               "description": "Soup of the day and a half of any of our signature salads",
-              "price": "13",
+              "price": "14",
               "badges": [],
               "spicy_level": 0,
               "extras": [
@@ -452,7 +466,7 @@
             {
               "name": "All-American",
               "description": "Lettuce, tomato, pickle, grilled onion, mayo, American cheese",
-              "price": "15",
+              "price": "16",
               "badges": [],
               "spicy_level": 0,
               "extras": [
@@ -462,7 +476,7 @@
             {
               "name": "Smokey Smash",
               "description": "Smoked bacon, BBQ sauce, smoked Gouda cheese, dill pickle",
-              "price": "15",
+              "price": "16",
               "badges": [],
               "spicy_level": 0,
               "extras": [
@@ -472,7 +486,7 @@
             {
               "name": "Steak Smash",
               "description": "House-made steak sauce, grilled onions, American cheese",
-              "price": "15",
+              "price": "16",
               "badges": [],
               "spicy_level": 0,
               "extras": [
@@ -482,7 +496,7 @@
             {
               "name": "Yum Yum",
               "description": "Yum yum sauce, grilled red onion, American cheese",
-              "price": "15",
+              "price": "16",
               "badges": [],
               "spicy_level": 0,
               "extras": [
@@ -505,7 +519,7 @@
             {
               "name": "House Fried Rice",
               "description": "Peas, carrots, green onion, egg",
-              "price": "15",
+              "price": "16",
               "badges": [],
               "spicy_level": 0,
               "extras": [
@@ -516,7 +530,7 @@
             {
               "name": "Honey Chicken",
               "description": "Lightly fried chicken, honey sauce",
-              "price": "16",
+              "price": "17",
               "badges": [],
               "spicy_level": 0,
               "extras": []
@@ -524,7 +538,7 @@
             {
               "name": "Mongolian Beef",
               "description": "Sweet soy glaze, garlic, ginger, green onion",
-              "price": "17",
+              "price": "18",
               "badges": [],
               "spicy_level": 0,
               "extras": []
@@ -532,14 +546,14 @@
             {
               "name": "General Tso's",
               "description": "Lightly fried chicken, zesty ginger sauce",
-              "price": "16",
+              "price": "17",
               "badges": [],
               "spicy_level": 2,
               "extras": []
             },
             {
               "name": "Ginger Stir Fry",
-              "description": "Broccoli, napa cabbage, red cabbage, carrots, red bell peppers, green onion, fresh ginger, garlic, sweet soy sauce",
+              "description": "Broccoli, napa cabbage, red cabbage, carrots, red bell peppers, green onion, fresh ginger, garlic, sweet soy sauce, lo mein",
               "price": "18",
               "badges": [],
               "spicy_level": 0,
@@ -550,17 +564,9 @@
               ]
             },
             {
-              "name": "Chicken Teriyaki",
-              "description": "Grilled chicken brushed in classic teriyaki sauce",
-              "price": "17",
-              "badges": [],
-              "spicy_level": 0,
-              "extras": []
-            },
-            {
-              "name": "Salmon Teriyaki",
-              "description": "Grilled salmon brushed in classic teriyaki sauce",
-              "price": "20",
+              "name": "Braised Pork Belly",
+              "description": "Shaoxing wine and dark soy sauce. Choice of lo mein or rice.",
+              "price": "18",
               "badges": [],
               "spicy_level": 0,
               "extras": []
