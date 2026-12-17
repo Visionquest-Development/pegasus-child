@@ -557,3 +557,16 @@ add_action( 'vqdev_toast_flush_cache', function () {
 	delete_transient( 'vqdev_toast_metadata_checked' );
 	delete_transient( 'vqdev_toast_oos_guids' );
 } );
+
+/**
+ * Toast menu JSON export (shared file: inc/toast-menu-json-export.php).
+ */
+require_once get_stylesheet_directory() . '/inc/toast-menu-json-export.php';
+add_filter( 'vqdev_toast_json_export_config', function () {
+	return array(
+		'site'  => 'saltcellar',
+		'menus' => array(
+			'menu' => 'vqdev_toast_get_menu_data',
+		),
+	);
+} );
