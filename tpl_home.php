@@ -412,10 +412,37 @@ get_header();
 	<?php
 		$sp_sections = get_post_meta( get_the_ID(), 'homepage_sections_repeatable_group', true );
 		$sp_index    = 0;
+
+		// Drop empty rows up front so the last rendered row is known ( for the --last modifier ).
+		$sp_rows = array();
+		if ( ! empty( $sp_sections ) && is_array( $sp_sections ) ) {
+			foreach ( $sp_sections as $sp_section ) {
+				if ( ! is_array( $sp_section ) ) {
+					continue;
+				}
+				$sp_row_img  = isset( $sp_section['background_image'] ) ? sp_get_cmb2_image_url( $sp_section['background_image'] ) : '';
+				$sp_row_text = ( isset( $sp_section['title'] ) ? $sp_section['title'] : '' ) . ( isset( $sp_section['subtitle'] ) ? $sp_section['subtitle'] : '' );
+				$sp_row_para = isset( $sp_section['paragraph'] ) ? (string) $sp_section['paragraph'] : '';
+				if ( ! $sp_row_img && '' === trim( $sp_row_text ) && '' === trim( wp_strip_all_tags( $sp_row_para ) ) ) {
+					continue;
+				}
+				$sp_rows[] = $sp_section;
+			}
+		}
+		$sp_rows_count = count( $sp_rows );
+
+		// IDs already used on the page ( header, footer, widgets, scripts ) plus common layout IDs,
+		// so section anchors never produce duplicate IDs.
+		$sp_used_ids = array( 'header', 'footer', 'colophon', 'logo', 'main', 'primary', 'masthead', 'content', 'wrapper', 'page-wrap', 'top-bar', 'visit-us', 'our-story', 'guest-attire-section' );
+		foreach ( array_merge( (array) glob( get_template_directory() . '/*.php' ), (array) glob( get_template_directory() . '/templates/*.php' ), array( get_stylesheet_directory() . '/footer.php', __FILE__ ) ) as $sp_tpl_path ) {
+			if ( is_readable( $sp_tpl_path ) && preg_match_all( '/\sid=["\']([A-Za-z][\w-]*)["\']/', (string) file_get_contents( $sp_tpl_path ), $sp_id_matches ) ) {
+				$sp_used_ids = array_merge( $sp_used_ids, $sp_id_matches[1] );
+			}
+		}
 	?>
-	<?php if ( ! empty( $sp_sections ) && is_array( $sp_sections ) ) : ?>
+	<?php if ( $sp_rows_count ) : ?>
 		<?php
-		foreach ( $sp_sections as $sp_section ) :
+		foreach ( $sp_rows as $sp_section ) :
 			$sp_bg        = isset( $sp_section['background_image'] ) ? $sp_section['background_image'] : '';
 			$sp_image_url = sp_get_cmb2_image_url( $sp_bg );
 			$sp_image_id  = isset( $sp_section['background_image_id'] ) ? (int) $sp_section['background_image_id'] : 0;
@@ -425,15 +452,21 @@ get_header();
 			$sp_btn_text  = isset( $sp_section['button1_text'] ) ? $sp_section['button1_text'] : '';
 			$sp_btn_link  = isset( $sp_section['button1_link'] ) ? $sp_section['button1_link'] : '';
 
-			if ( ! $sp_image_url && ! $sp_title && ! $sp_subtitle && ! trim( wp_strip_all_tags( (string) $sp_paragraph ) ) ) {
-				continue;
-			}
-
 			// First row: text left, image right ( alternates with Our Story's image-left layout ); each next row flips.
 			$sp_text_left = ( 0 === $sp_index % 2 );
 			$sp_slug      = sanitize_title( $sp_title );
+			if ( $sp_slug ) {
+				$sp_base_slug = $sp_slug;
+				$sp_suffix    = 2;
+				while ( in_array( $sp_slug, $sp_used_ids, true ) ) {
+					$sp_slug = $sp_base_slug . '-' . $sp_suffix;
+					$sp_suffix++;
+				}
+				$sp_used_ids[] = $sp_slug;
+			}
+			$sp_is_last = ( $sp_index === $sp_rows_count - 1 );
 			?>
-		<section<?php echo $sp_slug ? ' id="' . esc_attr( $sp_slug ) . '"' : ''; ?> class="sp-home-section position-relative wow sp-anim-up">
+		<section<?php echo $sp_slug ? ' id="' . esc_attr( $sp_slug ) . '"' : ''; ?> class="sp-home-section<?php echo $sp_is_last ? ' sp-home-section--last' : ''; ?> position-relative wow sp-anim-up">
 			<div class="container">
 				<div class="row align-items-center g-5">
 					<div class="col-12 col-md-6 <?php echo $sp_text_left ? 'order-md-2' : 'order-md-1'; ?>">
@@ -470,12 +503,17 @@ get_header();
 	<?php endif; ?>
 
 	<?php /* ── SEO CONTENT ( page editor ) ───────────────────────────── */ ?>
-	<?php $sp_seo_content = get_post_field( 'post_content', get_the_ID() ); ?>
-	<?php if ( '' !== trim( wp_strip_all_tags( (string) $sp_seo_content ) ) ) : ?>
+	<?php
+	$sp_seo_content = (string) get_post_field( 'post_content', get_the_ID() );
+	$sp_seo_html    = '' !== trim( $sp_seo_content ) ? apply_filters( 'the_content', $sp_seo_content ) : '';
+	// Show when there is visible text, or media-only content ( image, video, embed ) with no text.
+	$sp_seo_show = '' !== trim( wp_strip_all_tags( $sp_seo_html ) ) || preg_match( '/<(img|picture|video|audio|iframe|svg|figure|embed|object)\b/i', $sp_seo_html );
+	?>
+	<?php if ( $sp_seo_show ) : ?>
 	<section class="sp-seo-content">
 		<div class="container">
 			<div class="sp-seo-content__inner entry-content mx-auto">
-				<?php echo apply_filters( 'the_content', $sp_seo_content ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+				<?php echo $sp_seo_html; // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			</div>
 		</div>
 	</section>
