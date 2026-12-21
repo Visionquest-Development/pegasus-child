@@ -68,6 +68,34 @@ function sp_home_hero( $key, $default = '' ) {
  * Metabox registration
  * ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ */
 
+/**
+ * Normalize a CMB2 file field value ( attachment ID, array, or URL ) to a URL.
+ * Mirrors ulg_get_cmb2_image_url() used by the other ULG homepage sections.
+ *
+ * @param mixed $value Stored file field value.
+ * @return string
+ */
+function sp_get_cmb2_image_url( $value ) {
+	if ( empty( $value ) ) {
+		return '';
+	}
+	if ( is_array( $value ) ) {
+		if ( ! empty( $value['url'] ) ) {
+			return esc_url( $value['url'] );
+		}
+		if ( ! empty( $value['id'] ) ) {
+			$value = (int) $value['id'];
+		}
+	}
+	if ( is_numeric( $value ) ) {
+		$src = wp_get_attachment_image_src( (int) $value, 'full' );
+		if ( $src && ! empty( $src[0] ) ) {
+			return esc_url( $src[0] );
+		}
+	}
+	return esc_url( $value );
+}
+
 add_action( 'cmb2_admin_init', 'sp_register_home_metaboxes' );
 function sp_register_home_metaboxes() {
 
@@ -545,5 +573,65 @@ function sp_register_home_metaboxes() {
 		'id'      => $prefix . 'hours',
 		'type'    => 'textarea_small',
 		'default' => 'Mon &ndash; Fri<br/>7:30 &ndash; 5:00<br/><span class="sp-visit__info-muted">Sat &amp; Sun closed</span>',
+	) );
+
+	/* ── 8. Homepage sections ( repeatable, alternating ) ────────────────── */
+	$prefix = 'homepage_sections_';
+	$cmb = new_cmb2_box( array(
+		'id'           => $prefix . 'metabox',
+		'title'        => __( '8. Home &mdash; Homepage Sections', 'pegasus-child' ),
+		'object_types' => array( 'page' ),
+		'show_on'      => $show_on,
+		'context'      => 'normal',
+		'priority'     => 'high',
+		'show_names'   => true,
+		'closed'       => true,
+	) );
+
+	$group_field_id = $cmb->add_field( array(
+		'id'          => $prefix . 'repeatable_group',
+		'type'        => 'group',
+		'description' => __( 'Add multiple alternating sections for the homepage. The first section shows text on the left and image on the right; each following section flips sides.', 'pegasus-child' ),
+		'options'     => array(
+			'group_title'   => __( 'Section {#}', 'pegasus-child' ),
+			'add_button'    => __( 'Add Another Section', 'pegasus-child' ),
+			'remove_button' => __( 'Remove Section', 'pegasus-child' ),
+			'sortable'      => true,
+			'closed'        => true,
+		),
+	) );
+
+	$cmb->add_group_field( $group_field_id, array(
+		'name'         => __( 'Background Image', 'pegasus-child' ),
+		'id'           => 'background_image',
+		'type'         => 'file',
+		'options'      => array( 'url' => false ),
+		'preview_size' => 'medium',
+		'text'         => array( 'add_upload_file_text' => __( 'Add Background Image', 'pegasus-child' ) ),
+	) );
+	$cmb->add_group_field( $group_field_id, array(
+		'name' => __( 'Title', 'pegasus-child' ),
+		'id'   => 'title',
+		'type' => 'text',
+	) );
+	$cmb->add_group_field( $group_field_id, array(
+		'name' => __( 'Subtitle', 'pegasus-child' ),
+		'id'   => 'subtitle',
+		'type' => 'text',
+	) );
+	$cmb->add_group_field( $group_field_id, array(
+		'name' => __( 'Paragraph', 'pegasus-child' ),
+		'id'   => 'paragraph',
+		'type' => 'wysiwyg',
+	) );
+	$cmb->add_group_field( $group_field_id, array(
+		'name' => __( 'Button 1 Text', 'pegasus-child' ),
+		'id'   => 'button1_text',
+		'type' => 'text',
+	) );
+	$cmb->add_group_field( $group_field_id, array(
+		'name' => __( 'Button 1 Link', 'pegasus-child' ),
+		'id'   => 'button1_link',
+		'type' => 'text_url',
 	) );
 }

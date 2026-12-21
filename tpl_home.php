@@ -408,6 +408,79 @@ get_header();
 		</div>
 	</section>
 
+	<?php /* ── HOMEPAGE SECTIONS ( repeatable, alternating ) ────────── */ ?>
+	<?php
+		$sp_sections = get_post_meta( get_the_ID(), 'homepage_sections_repeatable_group', true );
+		$sp_index    = 0;
+	?>
+	<?php if ( ! empty( $sp_sections ) && is_array( $sp_sections ) ) : ?>
+		<?php
+		foreach ( $sp_sections as $sp_section ) :
+			$sp_bg        = isset( $sp_section['background_image'] ) ? $sp_section['background_image'] : '';
+			$sp_image_url = sp_get_cmb2_image_url( $sp_bg );
+			$sp_image_id  = isset( $sp_section['background_image_id'] ) ? (int) $sp_section['background_image_id'] : 0;
+			$sp_title     = isset( $sp_section['title'] ) ? $sp_section['title'] : '';
+			$sp_subtitle  = isset( $sp_section['subtitle'] ) ? $sp_section['subtitle'] : '';
+			$sp_paragraph = isset( $sp_section['paragraph'] ) ? $sp_section['paragraph'] : '';
+			$sp_btn_text  = isset( $sp_section['button1_text'] ) ? $sp_section['button1_text'] : '';
+			$sp_btn_link  = isset( $sp_section['button1_link'] ) ? $sp_section['button1_link'] : '';
+
+			if ( ! $sp_image_url && ! $sp_title && ! $sp_subtitle && ! trim( wp_strip_all_tags( (string) $sp_paragraph ) ) ) {
+				continue;
+			}
+
+			// First row: text left, image right ( alternates with Our Story's image-left layout ); each next row flips.
+			$sp_text_left = ( 0 === $sp_index % 2 );
+			$sp_slug      = sanitize_title( $sp_title );
+			?>
+		<section<?php echo $sp_slug ? ' id="' . esc_attr( $sp_slug ) . '"' : ''; ?> class="sp-home-section position-relative wow sp-anim-up">
+			<div class="container">
+				<div class="row align-items-center g-5">
+					<div class="col-12 col-md-6 <?php echo $sp_text_left ? 'order-md-2' : 'order-md-1'; ?>">
+						<?php if ( $sp_image_url ) : ?>
+							<?php $sp_alt = $sp_image_id ? get_post_meta( $sp_image_id, '_wp_attachment_image_alt', true ) : ''; ?>
+							<img src="<?php echo esc_url( $sp_image_url ); ?>" alt="<?php echo esc_attr( $sp_alt ? $sp_alt : $sp_title ); ?>" class="d-block w-100 rounded sp-home-section__img" loading="lazy" />
+						<?php else : ?>
+							<div class="sp-photo sp-photo--cream sp-home-section__img rounded">
+								<span class="sp-photo__label"><?php echo esc_html( $sp_title ? $sp_title : 'Section image' ); ?></span>
+							</div>
+						<?php endif; ?>
+					</div>
+					<div class="col-12 col-md-6 <?php echo $sp_text_left ? 'order-md-1' : 'order-md-2'; ?>">
+						<?php if ( $sp_subtitle ) : ?>
+							<span class="sp-eyebrow"><?php echo esc_html( $sp_subtitle ); ?></span>
+						<?php endif; ?>
+						<?php if ( $sp_title ) : ?>
+							<h2 class="sp-home-section__title mt-3"><?php echo esc_html( $sp_title ); ?></h2>
+						<?php endif; ?>
+						<?php if ( $sp_paragraph ) : ?>
+							<div class="sp-home-section__body mt-4"><?php echo wp_kses_post( wpautop( $sp_paragraph ) ); ?></div>
+						<?php endif; ?>
+						<?php if ( $sp_btn_text && $sp_btn_link ) : ?>
+							<a href="<?php echo esc_url( $sp_btn_link ); ?>" class="sp-btn sp-btn--primary d-inline-flex mt-4"><?php echo esc_html( $sp_btn_text ); ?></a>
+						<?php endif; ?>
+					</div>
+				</div>
+			</div>
+		</section>
+			<?php
+			$sp_index++;
+		endforeach;
+		?>
+	<?php endif; ?>
+
+	<?php /* ── SEO CONTENT ( page editor ) ───────────────────────────── */ ?>
+	<?php $sp_seo_content = get_post_field( 'post_content', get_the_ID() ); ?>
+	<?php if ( '' !== trim( wp_strip_all_tags( (string) $sp_seo_content ) ) ) : ?>
+	<section class="sp-seo-content">
+		<div class="container">
+			<div class="sp-seo-content__inner entry-content mx-auto">
+				<?php echo apply_filters( 'the_content', $sp_seo_content ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+			</div>
+		</div>
+	</section>
+	<?php endif; ?>
+
 	<?php /* ── VISIT US ─────────────────────────────────────────────── */ ?>
 	<?php
 		$visit_eyebrow   = sp_home_meta( '_sp_home_visit_eyebrow', 'Find us' );
