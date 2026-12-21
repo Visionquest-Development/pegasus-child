@@ -60,6 +60,54 @@ add_action( 'enqueue_block_editor_assets', function () {
 		// Capture phase so we still see the event if CMB2 stops propagation.
 		document.addEventListener( 'change', handler, true );
 		document.addEventListener( 'input', handler, true );
+
+		// WYSIWYG ( TinyMCE ) fields edit inside an iframe, which does not emit
+		// change/input on the parent document. Watch CMB2 editors directly.
+		var bound = [];
+		var seen = [];
+		var bindEditor = function ( editor ) {
+			if ( ! editor || bound.indexOf( editor ) !== -1 || seen.indexOf( editor ) !== -1 ) { return; }
+			var check = function () {
+				var el = editor.getElement ? editor.getElement() : null;
+				if ( ! el ) { return false; }
+				if ( ! el.closest || ! el.closest( '.cmb2-postbox, .cmb2-wrap' ) ) { seen.push( editor ); return true; }
+				bound.push( editor );
+				var onEdit = function () {
+					try { editor.save(); } catch ( e ) {}
+					mark();
+				};
+				editor.on( 'change input keyup NodeChange Paste Undo Redo', onEdit );
+				return true;
+			};
+			if ( ! check() && editor.on ) {
+				seen.push( editor );
+				editor.on( 'init', function () {
+					var i = seen.indexOf( editor );
+					if ( i !== -1 ) { seen.splice( i, 1 ); }
+					check();
+				} );
+			}
+		};
+		var bindAll = function () {
+			var tm = window.tinymce;
+			if ( ! tm ) { return; }
+			if ( tm.editors && tm.editors.length ) {
+				for ( var i = 0; i < tm.editors.length; i++ ) { bindEditor( tm.editors[ i ] ); }
+			}
+			if ( ! tm._spCmb2DirtyListening && tm.on ) {
+				tm._spCmb2DirtyListening = true;
+				tm.on( 'AddEditor', function ( e ) { bindEditor( e.editor ); } );
+			}
+		};
+		bindAll();
+		// TinyMCE and CMB2 metabox editors can load after domReady; poll briefly, and re-check on interaction.
+		var tries = 0;
+		var timer = window.setInterval( function () {
+			bindAll();
+			if ( ++tries > 60 ) { window.clearInterval( timer ); }
+		}, 500 );
+		document.addEventListener( 'focusin', bindAll, true );
+		document.addEventListener( 'mousedown', bindAll, true );
 	} );
 } )( window.wp );
 JS
