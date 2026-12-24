@@ -87,6 +87,9 @@ endif;
 				</div>
 			</div><!-- /container -->
 		<?php endif; ?>
+		<!-- FOOTER LINK COLUMNS (built from the Primary menu) -->
+		<?php pegasus_child_footer_links(); ?>
+
 		<!-- COLOPHON -->
 		<div class="colophon-container">
 			<div class="<?php echo $final_footer_colophon_class; ?>">
@@ -106,10 +109,10 @@ endif;
 					<div class=" float-right">
 						<ul id="menu-footer" class="unstyled footer_menu">
 							<li id="menu-item-2640" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-2640">
-								<a href="https://dev.cadence-group.com/site-map/">Site Map</a>
+								<a href="<?php echo esc_url( home_url( '/site-map/' ) ); ?>">Site Map</a>
 							</li>
 							<li id="menu-item-3708" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-3708">
-								<a href="https://dev.cadence-group.com/terms-conditions/">Terms &amp; Conditions</a>
+								<a href="<?php echo esc_url( home_url( '/terms-conditions/' ) ); ?>">Terms &amp; Conditions</a>
 							</li>
 						</ul>
 					</div>

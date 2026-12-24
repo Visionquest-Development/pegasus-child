@@ -836,7 +836,7 @@
 				if ( '' === $img_url ) {
 					continue;
 				}
-				$shortcode .= '[slide id="' . absint( $slide_id ) . '"]<img class="size-full" src="' . $img_url . '" />[/slide]';
+				$shortcode .= '[slide id="' . absint( $slide_id ) . '"]<img class="size-full" src="' . $img_url . '" alt="" />[/slide]';
 				$slide_id++;
 			}
 		}
@@ -1218,6 +1218,227 @@
 		wp_enqueue_script( 'pegasus-slider-plugin-js' );
 
 		echo '<ul class="slippry-slider-container home-testimonial-slider">' . $slides . '</ul>';
+	}
+
+
+	/*===========================================================================================
+		SITE AUDIT QUICK WINS (Dec 2026)
+		Breadcrumbs, click-to-call + click-to-email, footer link columns.
+		The header phone / Contact Us bar and the header search are the parent
+		theme's own Top Bar and Search features, switched on in Theme Options.
+	===========================================================================================*/
+
+	/**
+	 * Main office phone number, shown in the footer "Get in Touch" column.
+	 * Filter `pegasus_child_phone` to change it without editing this file.
+	 * (The header phone number is Theme Options > Top Bar > left content.)
+	 */
+	function pegasus_child_phone() {
+		return apply_filters( 'pegasus_child_phone', '(404) 874-0544' );
+	}
+
+	/**
+	 * Turn a display phone number into a tel: href. 10-digit numbers get +1.
+	 */
+	function pegasus_child_tel_href( $display ) {
+		$digits = preg_replace( '/\D+/', '', $display );
+		if ( 10 === strlen( $digits ) ) {
+			$digits = '1' . $digits;
+		}
+		return 'tel:+' . $digits;
+	}
+
+	/**
+	 * Permalink for a page looked up by its path, or '' when the page does not
+	 * exist / is not published. Keeps hard-coded links safe across databases.
+	 */
+	function pegasus_child_page_url( $path ) {
+		$page = get_page_by_path( $path );
+		if ( ! $page || 'publish' !== $page->post_status ) {
+			return '';
+		}
+		return get_permalink( $page );
+	}
+
+	/**
+	 * Click-to-call and click-to-email.
+	 *
+	 * Wraps plain-text US phone numbers and email addresses in tel: / mailto:
+	 * links. Text that is already inside a link, inside any HTML tag/attribute,
+	 * or inside <script>/<style>/<textarea> is left untouched.
+	 */
+	function pegasus_child_linkify_contact( $html ) {
+		if ( ! is_string( $html ) || '' === $html || is_admin() ) {
+			return $html;
+		}
+		if ( ! preg_match( '/\d{3}\D{1,2}\d{3}\D\d{4}|@/', $html ) ) {
+			return $html;
+		}
+
+		$protected = array();
+		foreach ( array( 'script', 'style', 'textarea', 'a', 'button', 'select' ) as $tag ) {
+			$protected[] = '<' . $tag . '\\b[^>]*>.*?</' . $tag . '>';
+		}
+		$parts = preg_split(
+			'#(' . implode( '|', $protected ) . '|<[^>]+>)#is',
+			$html,
+			-1,
+			PREG_SPLIT_DELIM_CAPTURE
+		);
+		if ( ! is_array( $parts ) ) {
+			return $html;
+		}
+
+		// Even indexes are plain text, odd indexes are tags / protected blocks.
+		$out = '';
+		for ( $i = 0, $n = count( $parts ); $i < $n; $i++ ) {
+			if ( 1 === $i % 2 ) {
+				$out .= $parts[ $i ];
+				continue;
+			}
+			$text = $parts[ $i ];
+			$text = preg_replace_callback(
+				'/(?<![\w.\-\/])\(?\d{3}\)?[\s.\-]\d{3}[\s.\-]\d{4}(?![\w\-])/',
+				function ( $m ) {
+					return '<a class="cg-tel" href="' . esc_attr( pegasus_child_tel_href( $m[0] ) ) . '">' . $m[0] . '</a>';
+				},
+				$text
+			);
+			$text = preg_replace_callback(
+				'/(?<![\w.+\-\/@])[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}(?![\w\-])/',
+				function ( $m ) {
+					return '<a class="cg-mail" href="mailto:' . esc_attr( $m[0] ) . '">' . $m[0] . '</a>';
+				},
+				$text
+			);
+			$out .= $text;
+		}
+		return $out;
+	}
+	add_filter( 'the_content', 'pegasus_child_linkify_contact', 20 );
+	add_filter( 'widget_text', 'pegasus_child_linkify_contact', 20 );
+	add_filter( 'widget_text_content', 'pegasus_child_linkify_contact', 20 );
+	add_filter( 'widget_block_content', 'pegasus_child_linkify_contact', 20 );
+
+	/**
+	 * Breadcrumbs.
+	 *
+	 * The parent theme only prints breadcrumbs through Breadcrumb NavXT. When
+	 * that plugin is not active, fall back to Yoast SEO's breadcrumbs (Yoast is
+	 * already active on this site). Called from templates/header_one.php.
+	 */
+	function pegasus_child_enable_yoast_breadcrumbs() {
+		add_theme_support( 'yoast-seo-breadcrumbs' );
+	}
+	add_action( 'after_setup_theme', 'pegasus_child_enable_yoast_breadcrumbs' );
+
+	function pegasus_child_breadcrumb_separator() {
+		return '<span class="cg-bc-sep" aria-hidden="true">&rsaquo;</span>';
+	}
+	add_filter( 'wpseo_breadcrumb_separator', 'pegasus_child_breadcrumb_separator' );
+
+	/**
+	 * Always start the trail with a Home link (Yoast leaves it out when its
+	 * "Anchor text for the Homepage" setting is empty).
+	 */
+	function pegasus_child_breadcrumb_home( $links ) {
+		if ( ! is_array( $links ) ) {
+			return $links;
+		}
+		$home  = trailingslashit( home_url() );
+		$first = reset( $links );
+		if ( is_array( $first ) && isset( $first['url'] ) && trailingslashit( $first['url'] ) === $home ) {
+			return $links;
+		}
+		array_unshift( $links, array( 'url' => $home, 'text' => __( 'Home', 'pegasus-child' ) ) );
+		return $links;
+	}
+	add_filter( 'wpseo_breadcrumb_links', 'pegasus_child_breadcrumb_home' );
+
+	function pegasus_child_breadcrumbs() {
+		if ( is_front_page() || is_404() ) {
+			return;
+		}
+		// NavXT active + theme option on: the parent header.php already prints them.
+		if ( function_exists( 'bcn_display' ) && 'on' === pegasus_get_option( 'bread_chk' ) ) {
+			return;
+		}
+		if ( ! function_exists( 'yoast_breadcrumb' ) ) {
+			return;
+		}
+		$trail = yoast_breadcrumb( '', '', false );
+		if ( ! $trail ) {
+			return;
+		}
+		echo '<div class="container"><nav class="breadcrumbs cg-breadcrumbs" aria-label="' . esc_attr__( 'Breadcrumb', 'pegasus-child' ) . '">' . $trail . '</nav></div>';
+	}
+
+	/**
+	 * Footer link columns, built from the Primary menu so they stay in sync
+	 * with the main navigation: one column per top-level item that has
+	 * children, plus a Get in Touch column.
+	 */
+	function pegasus_child_footer_links() {
+		$columns   = array();
+		$locations = get_nav_menu_locations();
+
+		if ( ! empty( $locations['primary'] ) ) {
+			$items = wp_get_nav_menu_items( $locations['primary'] );
+			if ( is_array( $items ) ) {
+				$top = array();
+				foreach ( $items as $item ) {
+					if ( 0 === (int) $item->menu_item_parent ) {
+						$top[ $item->ID ] = array( 'title' => $item->title, 'url' => $item->url, 'links' => array() );
+					}
+				}
+				foreach ( $items as $item ) {
+					$parent = (int) $item->menu_item_parent;
+					if ( $parent && isset( $top[ $parent ] ) ) {
+						$top[ $parent ]['links'][] = array( 'title' => $item->title, 'url' => $item->url );
+					}
+				}
+				foreach ( $top as $column ) {
+					if ( ! empty( $column['links'] ) ) {
+						$columns[] = $column;
+					}
+				}
+			}
+		}
+
+		// Last column: ways to get in touch.
+		$contact = array();
+		$contact_pages = array(
+			'contact' => __( 'Contact Us', 'pegasus-child' ),
+			'hire-us' => __( 'Hire Us / Request a Quote', 'pegasus-child' ),
+			'careers' => __( 'Careers', 'pegasus-child' ),
+		);
+		foreach ( $contact_pages as $path => $label ) {
+			$url = pegasus_child_page_url( $path );
+			if ( $url ) {
+				$contact[] = array( 'title' => $label, 'url' => $url );
+			}
+		}
+		$phone = pegasus_child_phone();
+		if ( $phone ) {
+			$contact[] = array( 'title' => $phone, 'url' => pegasus_child_tel_href( $phone ) );
+		}
+		if ( $contact ) {
+			$columns[] = array( 'title' => __( 'Get in Touch', 'pegasus-child' ), 'url' => '', 'links' => $contact );
+		}
+
+		if ( ! $columns ) {
+			return;
+		}
+
+		echo '<nav class="cg-footer-links" aria-label="' . esc_attr__( 'Footer', 'pegasus-child' ) . '"><div class="container"><div class="cg-footer-links-grid">';
+		foreach ( $columns as $column ) {
+			echo '<div class="cg-footer-links-col"><h2 class="cg-footer-links-title">' . esc_html( $column['title'] ) . '</h2><ul>';
+			foreach ( $column['links'] as $link ) {
+				echo '<li><a href="' . esc_url( $link['url'] ) . '">' . esc_html( $link['title'] ) . '</a></li>';
+			}
+			echo '</ul></div>';
+		}
+		echo '</div></div></nav>';
 	}
 
 

@@ -79,7 +79,16 @@
 				<div class="<?php echo $final_inner_container_class; ?>">
 			<?php endif; ?>
 				<a class="navbar-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-					<?php bloginfo( 'name' ); ?>
+					<?php
+						// Compact logo for the mobile header row (the wide banner
+						// above is hidden on small screens — see style.css).
+						$mobile_logo_path = '/uploads/2013/02/cg-logo_200w_tag.gif';
+						if ( file_exists( WP_CONTENT_DIR . $mobile_logo_path ) ) {
+							echo '<img class="cg-mobile-logo" src="' . esc_url( content_url( $mobile_logo_path ) ) . '" alt="' . esc_attr( get_bloginfo( 'name' ) ) . '" width="192" height="97">';
+						} else {
+							bloginfo( 'name' );
+						}
+					?>
 				</a>
 				<!-- Brand and toggle get grouped for better mobile display -->
 				<button
@@ -124,3 +133,4 @@
 		</nav>
 	</div>
 </div><!-- container -->
+<?php pegasus_child_breadcrumbs(); ?>
