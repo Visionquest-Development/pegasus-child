@@ -5,7 +5,7 @@
  Author:         Jim O'Brien
  Author URI:     http://visionquestdevelopment.com
  Template:       pegasus
- Version:        0.0.34
+ Version:        0.0.36
 */
 @import url("../pegasus/style.css");
 
@@ -21,13 +21,15 @@
     --acc-border: #cfd6df;
   }
 
-  body { font-size: 12px !important; background-color: #96a4ab !important; }
+  body { font-size: 15px !important; line-height: 1.6; color: #333; background-color: #96a4ab !important; }
+  /* darker body copy (parent theme sets paragraphs to #777) */
+  #page-wrap p, #page-wrap li { color: #444; }
 	body, p, h1, h2, h3, h4, h5, h6, span, div, b, ul, ul li, ul li a, a {
 		font-family: Arial, Helvetica, sans-serif !important;
 	}
-	/* green */
-	a { color: #7b8f0a ;}
-	a:hover {color:#AEC71E;}
+	/* links: brand blue, darker navy + underline on hover */
+	a { color: #2d5c88; }
+	a:hover, a:focus { color: #1c3669; text-decoration: underline; }
 
   .content-container a, .inner-content a, .home-news-query-slider h3 a { text-decoration: none; }
 
@@ -36,8 +38,8 @@
 	h1 { color: rgb(45, 92, 136) !important; }
 	h2 { color: #4b63ab !important; }
 	h2 a { color: #2d5c88; }
-	h2 a:hover { color: #AEC71E; }
-	.breadcrumbs { font-size: 12px; border-bottom: 1px solid #ddd; }
+	h2 a:hover { color: #1c3669; }
+	.breadcrumbs { font-size: 14px; color: #444; padding: 10px 0; margin-bottom: 16px; border-bottom: 1px solid #ddd; }
 	.breadcrumbs a { color: #2d5c88; }
 	.btn-primary, .btn-secondary { color: black !important; font-weight: bold; }
 	.widget-title { border: 0; }
@@ -53,14 +55,14 @@
 		background-color: #f9f9f9;
 		padding: 20px;
 		border: 1px solid #ededed;
-		color: #747474;
+		color: #555;
 	}
 
 	.blog article.block-inner {
 		background-color:#f9f9f9;
 		padding:20px;
 		border:1px solid #ededed;
-		color:#747474;
+		color:#555;
 	}
 	.blog article.block-inner .content-item-image img {
 		width: 100%;
@@ -91,6 +93,12 @@
   .btn {
 		background: #1c3669 !important;
 		color: white !important;
+		transition: background-color .15s ease, box-shadow .15s ease;
+	}
+	.btn:hover, .btn:focus {
+		background: #2d5c88 !important;
+		box-shadow: 0 2px 8px rgba(28, 54, 105, 0.35);
+		text-decoration: none;
 	}
 
 
@@ -171,7 +179,7 @@
 			font-weight: bold;
 		}
 		.the-default-nav li:hover {
-			background: #444444;
+			background: #1c3669;
 			color: white !important;
 		}
 		.the-default-nav li a:hover {
@@ -183,7 +191,7 @@
 
 		.the-default-nav li.menu-item-has-children { color: #666; }
 		.dropdown-menu, .dropdown-menu li {
-			background: #444 !important;
+			background: #1c3669 !important;
 		}
 		.the-default-nav .dropdown-menu li:hover {
 			background: rgb(45, 92, 136) !important;
@@ -217,8 +225,22 @@
 		padding: 5px;
 		margin: 5px auto 5px;
 	}
-	footer .soc_icons a { opacity: 1; }
-	footer .soc_icons a:hover { opacity: .7; }
+	footer .soc_icons a {
+		opacity: 1;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 44px;
+		min-height: 44px;
+		color: #fff;
+		text-decoration: none;
+	}
+	footer .soc_icons a i { font-size: 32px; line-height: 1; }
+	footer .soc_icons a:hover, footer .soc_icons a:focus { opacity: .7; color: #fff; }
+
+	/* footer text links: white + underlined so they read on the navy background */
+	footer p a, footer .widget a:not(.btn) { color: #fff !important; text-decoration: underline; }
+	footer p a:hover, footer .widget a:not(.btn):hover { color: #cfd9ee !important; }
 
 
 	footer .widget .card {
@@ -247,7 +269,7 @@
 	}
 
 	#colophon {
-		font-size: 12px;
+		font-size: 13px;
 	}
 
 	.site-info {
@@ -293,8 +315,8 @@
 
 
 
-	.caption.commander_heading{	color:#7b8f0a;}
-	.caption.commander_small_heading{ color:#7b8f0a;}
+	.caption.commander_heading{	color:#2d5c88;}
+	.caption.commander_small_heading{ color:#2d5c88;}
 
 	/* blue */
 	.wpb_tour_tabs_wrapper a, .wpb_accordion a { color: #2d5c88;}
@@ -305,20 +327,20 @@
 
 	.wide_cont {background-color:#ffffff !important;}
 
-	.colored {color: #7b8f0a !important;}
-	.top_line {background-color: #AEC71E !important; }
+	.colored {color: #2d5c88 !important;}
+	.top_line {background-color: #2d5c88 !important; }
 	.top_line p {color: #FFFFFF !important;}
 	.top_line a {color: #FFFFFF !important;}
 	.top_line a:hover {color: #FFFFFF !important;}
 
 
 	p a:hover {
-		color: #AEC71E !important;
+		color: #1c3669 !important;
 		text-decoration: underline;
 	}
 
 	p a {
-		color: #7b8f0a !important;
+		color: #2d5c88 !important;
 		text-decoration: none;
 	}
 
@@ -711,7 +733,7 @@
 	~~~~~~~~~~~~~~~~~~~~~~~*/
 
 	.blog_head h3 a { color:#3a3a3a;}
-	.blog_head h3 a:hover { color:#AEC71E;}
+	.blog_head h3 a:hover { color:#2d5c88;}
 
 
 
@@ -821,9 +843,16 @@
 	.js-tab-widget ul.tab-list > li.tab-item > a.tab-link {
 		display: block;
 		width: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 44px;
+		height: 100%;
 		padding: 12px 8px;
+		font-size: 13px;
+		line-height: 1.25;
 		background-color: #91A4C9 !important;
-		color: #2d5c88 !important;
+		color: #1c3669 !important;
 		text-transform: uppercase;
 		font-weight: bold;
 		text-decoration: none;
@@ -838,13 +867,14 @@
 		display: none !important;
 	}
 
-	/* Hover / focus: GREEN bar, WHITE text */
+	/* Hover / focus: navy bar, white text */
 	.js-tab-widget ul.tab-list > li.tab-item > a.tab-link:hover,
 	.js-tab-widget ul.tab-list > li.tab-item > a.tab-link:focus {
-		color: #AEC71E !important;
+		background-color: #1c3669 !important;
+		color: #fff !important;
 	}
 
-	/* Active tab: GRAY bar with GREEN text.
+	/* Active tab: GRAY bar with NAVY text.
 	   The double-selector form (li[data-tab-active] AND a[data-tab-active]/aria-selected)
 	   plus :hover/:focus variants makes sure this also wins when the user is hovering the
 	   active tab — otherwise the plugin's `a:hover { background: transparent; ... !important }`
@@ -859,7 +889,7 @@
 	.js-tab-widget ul.tab-list > li.tab-item > a.tab-link[aria-selected="true"]:hover,
 	.js-tab-widget ul.tab-list > li.tab-item > a.tab-link[aria-selected="true"]:focus {
 		background-color: #f7f7f7 !important;
-		color: #AEC71E !important;
+		color: #1c3669 !important;
 	}
 
 	/* Tab panels: clean white, no shadow/border, just padding */
@@ -898,7 +928,7 @@
 		width: 100%;
 		text-align: left;
 		background: var(--acc-purple) !important;
-		color: #2d5c88;
+		color: #1c3669;
 		text-transform: uppercase;
 		font-weight: 700;
 		font-size: 18px;
@@ -909,10 +939,11 @@
 		cursor: pointer;
 	}
 
-	/* hover -> GREEN text */
+	/* hover -> navy bar, white text */
 	.pegasus-accordion .accordion-item button:hover,
 	.pegasus-accordion .accordion-item button:focus {
-		color: var(--acc-green) !important;
+		background: #1c3669 !important;
+		color: #fff !important;
 	}
 
 	/* left white +/- icon (built from ::before horizontal and ::after vertical strokes) */
@@ -940,7 +971,7 @@
 	}
 
   .pegasus-accordion .accordion-item button[aria-expanded="true"] .icon::before {
-		background: var(--acc-green);
+		background: #1c3669;
 	}
 	.pegasus-accordion .accordion-item button .icon::after {
 		content: "";
@@ -953,20 +984,22 @@
 		transform: translateX(-50%);
 	}
 
-	/* OPEN (active) state = GRAY bar with GREEN text */
-	.pegasus-accordion .accordion-item button[aria-expanded="true"] {
+	/* OPEN (active) state = GRAY bar with NAVY text (also wins over hover/focus) */
+	.pegasus-accordion .accordion-item button[aria-expanded="true"],
+	.pegasus-accordion .accordion-item button[aria-expanded="true"]:hover,
+	.pegasus-accordion .accordion-item button[aria-expanded="true"]:focus {
 		background: var(--acc-gray) !important;
-		color: var(--acc-green) !important;
+		color: #1c3669 !important;
 		border-bottom-left-radius: 0;
 		border-bottom-right-radius: 0;
 		border-bottom: none !important;
 	}
 
-	/* open-state icon: green minus on white */
+	/* open-state icon: navy minus on white */
 	.pegasus-accordion .accordion-item button[aria-expanded="true"] .icon,
   .accordion .accordion-item button[aria-expanded="true"] .icon {
-		border-color: var(--acc-green) !important;
-		color: var(--acc-green) !important;
+		border-color: #1c3669 !important;
+		color: #1c3669 !important;
 		background: #fff;
 	}
 	.pegasus-accordion .accordion-item button[aria-expanded="true"] .icon::after {
@@ -993,9 +1026,9 @@
 		padding: 8px 10px;
 	}
 
-	/* panel text & links (GREEN like old tabs) */
+	/* panel text & links (brand blue, underlined) */
 	.pegasus-accordion .accordion-panel p { color: #000; line-height: 1.6; margin: 0 0 14px; }
-	.pegasus-accordion .accordion-panel a { color: var(--acc-green); text-decoration: underline; }
+	.pegasus-accordion .accordion-panel a { color: #2d5c88; text-decoration: underline; }
 	.pegasus-accordion .accordion-panel img { margin: 4px 16px 8px 0; }
 
 	/* hide stray <br> nodes that the shortcode/the_content can leave behind */
@@ -1037,7 +1070,7 @@
   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
 
   /* Card-style the sidebar form so it reads as a distinct widget,
-     using the theme accent palette (blue heading, green submit). */
+     using the theme accent palette (blue heading, navy submit). */
   .sidebar .gform_wrapper {
     background-color: #ffffff;
     border: 1px solid var(--acc-border, #cfd6df);
@@ -1076,11 +1109,11 @@
     font-weight: 600;
   }
 
-  /* Submit button in the theme green. */
+  /* Submit button matches the primary navy buttons. */
   .sidebar .gform_wrapper .gform_footer input[type=submit],
   .sidebar .gform_wrapper .gform_footer button {
-    background-color: var(--acc-green, #AEC71E);
-    border: 1px solid #7b8f0a;
+    background-color: #1c3669;
+    border: 1px solid #1c3669;
     border-radius: 6px;
     color: #ffffff;
     padding: 8px 18px;
@@ -1089,5 +1122,269 @@
 
   .sidebar .gform_wrapper .gform_footer input[type=submit]:hover,
   .sidebar .gform_wrapper .gform_footer button:hover {
-    background-color: #7b8f0a;
+    background-color: #2d5c88;
   }
+
+
+  /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  ~~~~ HOME SLIDERS: controls + tap targets ~~~~
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+
+  /* Recent Posts + Testimonials: the slippry prev/next strips and the image
+     caption sit on top of the text, so hide them; the dots below (and swipe)
+     drive these sliders. */
+  .sy-box:has(.home-news-query-slider) .sy-controls,
+  .sy-box:has(.home-testimonial-slider) .sy-controls,
+  .sy-box:has(.home-news-query-slider) .sy-caption-wrap,
+  .sy-box:has(.home-testimonial-slider) .sy-caption-wrap {
+    display: none !important;
+  }
+
+  /* Slider dots: same dot size, but a 44px tap area around each one. */
+  .home .sy-pager { padding: 14px 0; }
+  .home .sy-pager li { margin: 0 9px; }
+  .home .sy-pager li a { position: relative; }
+  .home .sy-pager li a::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+  }
+
+  @media only screen and (max-width: 767px) {
+    /* four tabs share one row on phones */
+    .js-tab-widget ul.tab-list > li.tab-item > a.tab-link {
+      font-size: 11px;
+      padding: 8px 4px;
+    }
+
+    /* tighter footer */
+    footer .footer-widget-area .widget { margin-bottom: 20px; }
+    footer .widget-title { margin-bottom: 10px; }
+  }
+
+
+  /* ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  ~~~~ SITE AUDIT (Dec 2026) — header, breadcrumbs, 404, blog, footer ~~~~
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+
+  /* One link colour. Bootstrap 5 colours links from these variables, so set
+     them here or any link without its own rule falls back to Bootstrap blue. */
+  body {
+    --bs-link-color: #2d5c88;
+    --bs-link-color-rgb: 45, 92, 136;
+    --bs-link-hover-color: #1c3669;
+    --bs-link-hover-color-rgb: 28, 54, 105;
+  }
+
+  /* ---- Pegasus Top Bar (Theme Options > Top Bar): phone + Contact Us ---- */
+  #top-bar { font-size: 14px; }
+  #top-bar .row { align-items: center; min-height: 44px; }
+  #top-bar .left .text, #top-bar .right .text { padding: 4px 0; }
+  #top-bar .right .navbar { display: flex; justify-content: flex-end; padding: 0; }
+  #top-bar a.phone { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; text-decoration: none; }
+  #top-bar a.phone:hover, #top-bar a.phone:focus { text-decoration: underline; }
+  #top-bar .btn.cg-topbar-contact,
+  #top-bar .btn.cg-topbar-contact:visited { background: #fff !important; color: #1c3669 !important; border: 0; font-size: 13px; font-weight: 700; padding: 6px 16px; }
+  #top-bar .btn.cg-topbar-contact:hover,
+  #top-bar .btn.cg-topbar-contact:focus { background: #cfd9ee !important; color: #1c3669 !important; box-shadow: none; }
+  @media only screen and (max-width: 575px) {
+    #top-bar .row > div { width: 50%; flex: 0 0 50%; }
+  }
+
+  /* ---- Pegasus header search (Theme Options > Search box) ---- */
+  .the-default-nav .searchform { flex: 0 0 auto; margin: 0; }
+  .the-default-nav .searchform .input-group { flex-wrap: nowrap; }
+  .the-default-nav .searchform .search-field { font-size: 14px; }
+  .the-default-nav .searchform .searchSubmit { font-size: 13px; padding: 4px 12px; color: #fff !important; }
+  @media only screen and (min-width: 768px) {
+    .the-default-nav .searchform .search-field { width: 150px; padding: 4px 10px; }
+  }
+  @media only screen and (min-width: 768px) and (max-width: 991px) {
+    /* keep the menu on one row beside the search box on tablets */
+    .the-default-nav .navbar-nav a { padding-left: 10px !important; padding-right: 10px !important; }
+    .the-default-nav .searchform .search-field { width: 110px; }
+  }
+  @media only screen and (max-width: 767px) {
+    .the-default-nav .navbar-collapse .searchform { padding: 14px 0; }
+    .the-default-nav .searchform .search-field { font-size: 16px; min-height: 44px; }
+    .the-default-nav .searchform .searchSubmit { min-height: 44px; padding: 4px 18px; }
+  }
+
+  /* ---- Mobile header: logo left, search + menu button right, one row.
+          The wide swoosh banner shrinks the logo to ~85px on phones, so it is
+          hidden there and the compact logo in the nav row is shown instead.
+          The open menu overlays the page instead of pushing it down. ---- */
+  @media only screen and (max-width: 767px) {
+    #header .site-branding { display: none; }
+    #header > .mt-3.mb-4 { margin-top: 0 !important; margin-bottom: 1rem !important; }
+    .the-default-nav { position: relative; padding-top: 8px !important; padding-bottom: 8px !important; }
+    .the-default-nav .navbar-brand { display: inline-flex !important; align-items: center; margin-right: auto; padding: 0; }
+    .the-default-nav .cg-mobile-logo { height: 58px; width: auto; }
+    .the-default-nav .navbar-toggler { width: 48px; height: 44px; padding: 0; margin-left: 6px; }
+    .the-default-nav .navbar-collapse { position: absolute; top: 100%; left: 0; right: 0; z-index: 1030; background: #fff; border-top: 1px solid #dfe3ea; box-shadow: 0 10px 24px rgba(0, 0, 0, .18); max-height: 75vh; overflow-y: auto; padding: 0 16px; }
+    .the-default-nav .navbar-collapse .nav-link { padding: 12px 4px; font-size: 16px; border-bottom: 1px solid #eef0f4; color: #1c3669 !important; opacity: 1; font-weight: 700; }
+    .the-default-nav .navbar-collapse .current-menu-item > .nav-link,
+    .the-default-nav .navbar-collapse .current-menu-ancestor > .nav-link { color: #2d5c88 !important; }
+    .the-default-nav .navbar-collapse .current-menu-item { background: transparent; }
+    .the-default-nav .navbar-collapse .dropdown-menu { border: 0; border-radius: 0; margin: 0; padding: 4px 0 6px 14px; background: #f4f6fa !important; }
+    .the-default-nav .navbar-collapse .dropdown-menu li { background: transparent !important; }
+    .the-default-nav .navbar-collapse .dropdown-menu a,
+    .the-default-nav .navbar-collapse .dropdown-item { padding: 10px 4px; white-space: normal; color: #1c3669 !important; opacity: 1; }
+    .the-default-nav .navbar-collapse .dropdown-item:hover,
+    .the-default-nav .navbar-collapse .dropdown-item:focus { background: transparent !important; text-decoration: underline; }
+  }
+
+  /* ---- Breadcrumbs: larger, clear separator, home icon, space above the title ---- */
+  .cg-breadcrumbs { font-size: 14px; color: #444; padding: 10px 0; margin: 0 0 20px; border-bottom: 1px solid #ddd; }
+  .cg-breadcrumbs a { color: #2d5c88; text-decoration: none; }
+  .cg-breadcrumbs a:hover, .cg-breadcrumbs a:focus { color: #1c3669; text-decoration: underline; }
+  .cg-breadcrumbs .cg-bc-sep { margin: 0 8px; color: #8a93a3; font-size: 16px; }
+  .cg-breadcrumbs .breadcrumb_last { color: #444; font-weight: 700; }
+  .cg-breadcrumbs > span > span:first-child > a::before { content: "\f015"; font-family: FontAwesome; font-weight: normal; margin-right: 6px; }
+
+  /* ---- 404 ---- */
+  .cg-404 { max-width: 680px; margin: 30px auto 60px; text-align: center; }
+  .cg-404-code { font-size: 84px; line-height: 1; font-weight: 700; color: #91A4C9 !important; margin: 0 0 6px; }
+  .cg-404 h1 { margin-bottom: 12px; }
+  .cg-404-lead { font-size: 17px; margin-bottom: 22px; }
+  .cg-404-search { max-width: 480px; margin: 0 auto 24px; }
+  .cg-404-search .form-control { font-size: 16px; min-height: 44px; }
+  .cg-404-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .cg-404-buttons .btn { min-width: 140px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  @media only screen and (max-width: 479px) {
+    .cg-404-code { font-size: 60px; }
+    .cg-404-buttons .btn { flex: 1 1 100%; }
+  }
+
+  /* ---- Blog index: title + intro, posts as cards in a grid ---- */
+  .cg-blog-header { margin: 10px 0 24px; padding: 0; border: 0; }
+  .cg-blog-header h1 { margin-bottom: 6px; }
+  .cg-blog-intro { font-size: 16px; color: #444; margin: 0; }
+  .cg-blog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-bottom: 30px; }
+  .cg-blog-grid .content-item-container { margin: 0 !important; display: flex; }
+  .cg-blog-grid article.block-inner { display: flex; flex-direction: column; width: 100%; padding: 0; background: #fff; border: 1px solid #dfe3ea; border-radius: 6px; overflow: hidden; }
+  .cg-blog-grid article.block-inner .content-item-image img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin: 0; }
+  .cg-blog-grid .content-item-wrapper { display: flex; flex-direction: column; flex: 1; padding: 16px 18px 18px; font-size: 13px; color: #555; }
+  .cg-blog-grid .content-item-wrapper > a { text-decoration: none; }
+  .cg-blog-grid .content-item-title { font-size: 18px; line-height: 1.3; margin: 0 0 6px; color: #2d5c88; }
+  .cg-blog-grid .content-item-wrapper > a:hover .content-item-title,
+  .cg-blog-grid .content-item-wrapper > a:focus .content-item-title { color: #1c3669; text-decoration: underline; }
+  .cg-blog-grid .content-item-cats ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 8px 0 10px; }
+  .cg-blog-grid .content-item-cats li { margin: 0; }
+  .cg-blog-grid .content-item-cats li a { display: inline-block; font-style: normal; font-size: 12px; line-height: 1.5; color: #1c3669; background: #eef2f8; border-radius: 10px; padding: 1px 9px; text-decoration: none; }
+  .cg-blog-grid .content-item-cats li a:hover { background: #1c3669; color: #fff; }
+  .cg-blog-grid .content-item-paragraph-content p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px; color: #444; margin: 0 0 14px; }
+  .cg-blog-grid .content-item-wrapper > .btn { margin-top: auto; align-self: flex-start; }
+  .cg-blog-pagination .pagination { flex-wrap: wrap; justify-content: center; }
+  @media only screen and (max-width: 767px) {
+    .cg-blog-grid { grid-template-columns: 1fr; gap: 18px; }
+  }
+
+  /* ---- Footer link columns ---- */
+  footer .cg-footer-links { padding: 26px 0 14px; border-top: 1px solid rgba(255, 255, 255, .2); }
+  .cg-footer-links-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  footer .cg-footer-links-title { color: #fff !important; font-size: 16px; font-weight: 700; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 1px solid rgba(255, 255, 255, .35); }
+  .cg-footer-links ul { list-style: none; margin: 0; padding: 0; }
+  .cg-footer-links li { margin: 0; }
+  footer .cg-footer-links li a { display: inline-block; padding: 4px 0; color: #fff; font-size: 14px; line-height: 1.35; text-decoration: none; }
+  footer .cg-footer-links li a:hover, footer .cg-footer-links li a:focus { color: #cfd9ee; text-decoration: underline; }
+  footer a.cg-tel, footer a.cg-mail { color: #fff !important; text-decoration: underline; white-space: nowrap; }
+  @media only screen and (max-width: 767px) {
+    .cg-footer-links-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; }
+    footer .cg-footer-links li a { padding: 8px 0; }
+  }
+
+  /* footer LinkedIn icon: the widget uses the Font Awesome 5+ class
+     (fa-brands), but the theme ships Font Awesome 4.7 — map it by hand. */
+  footer .soc_icons i[class*="fa-linkedin"] { font: normal normal normal 32px/1 FontAwesome; -webkit-font-smoothing: antialiased; }
+  footer .soc_icons i[class*="fa-linkedin"]::before { content: "\f08c"; }
+
+  /* ---- Home hero: next-step buttons ---- */
+  .cg-hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+  .cg-hero-cta .btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding-left: 18px; padding-right: 18px; }
+  .btn.cg-btn-outline, .btn.cg-btn-outline:visited { background: #fff !important; color: #1c3669 !important; border: 2px solid #1c3669 !important; }
+  .btn.cg-btn-outline:hover, .btn.cg-btn-outline:focus { background: #1c3669 !important; color: #fff !important; }
+
+  /* ---- Home: News & Events card fills its column; hide the stray post ID ---- */
+  .home .post-grid > li { flex: 1 1 100%; width: 100% !important; max-width: none; float: none; margin: 0; }
+  .home .post-grid .img-container img { display: block; margin: 0 auto; }
+  .home .post-grid .content-container h2 { font-size: 20px; line-height: 1.3; }
+  .home .post-grid .content-container > i { display: none; }
+
+  /* ---- Gravity Forms (Orbital theme) buttons in brand navy.
+          Orbital colours its buttons from CSS variables set inline per form,
+          so override the variables rather than the button rule. ---- */
+  .gform_wrapper.gform-theme {
+    --gf-color-primary: #1c3669 !important;
+    --gf-color-primary-rgb: 28, 54, 105 !important;
+    --gf-color-primary-darker: #14274d !important;
+    --gf-color-primary-lighter: #2d5c88 !important;
+    --gf-ctrl-btn-bg-color-primary: #1c3669 !important;
+    --gf-ctrl-btn-bg-color-hover-primary: #2d5c88 !important;
+    --gf-ctrl-btn-bg-color-focus-primary: #2d5c88 !important;
+  }
+
+  /* ---- Search results / category archives: keep featured images from
+          filling the whole screen (one huge image per post) ---- */
+  .search .content-item-image img,
+  .archive .content-item-image img { max-height: 280px; object-fit: cover; }
+
+  /* ---- LINK STATES (site audit: one link colour, one hover style) ----
+     At rest: brand blue #2d5c88. Hover / keyboard focus: navy #1c3669 + underline.
+     On navy backgrounds (top bar, footer): white at rest, pale blue + underline on hover.
+     Buttons, tabs, menu items and tag pills change their background instead. */
+
+  /* text links inside page content: restore the hover underline */
+  .content-container a:not([class*="btn"]):not(.button):hover, .content-container a:not([class*="btn"]):not(.button):focus,
+  .inner-content a:not([class*="btn"]):not(.button):not(.page-link):hover, .inner-content a:not([class*="btn"]):not(.button):not(.page-link):focus,
+  .home-news-query-slider h3 a:hover, .home-news-query-slider h3 a:focus { color: #1c3669; text-decoration: underline; }
+
+  /* linked headings (cards, News & Events, Solutions): same blue, same hover */
+  #page-wrap a h2, #page-wrap a h3, #page-wrap a h4,
+  #page-wrap h2 a, #page-wrap h3 a, #page-wrap h4 a { color: #2d5c88 !important; }
+  #page-wrap a:hover h2, #page-wrap a:hover h3, #page-wrap a:hover h4,
+  #page-wrap a:focus h2, #page-wrap a:focus h3, #page-wrap a:focus h4,
+  #page-wrap h2 a:hover, #page-wrap h3 a:hover, #page-wrap h4 a:hover,
+  #page-wrap h2 a:focus, #page-wrap h3 a:focus, #page-wrap h4 a:focus { color: #1c3669 !important; text-decoration: underline; }
+
+  /* main menu: hover is the navy background, never an underline */
+  .the-default-nav .navbar-nav a:hover, .the-default-nav .navbar-nav a:focus { text-decoration: none; }
+  @media only screen and (min-width: 768px) {
+    .the-default-nav .navbar-nav li:hover > a,
+    .the-default-nav .navbar-nav a:hover, .the-default-nav .navbar-nav a:focus { color: #fff !important; opacity: 1; }
+    /* current page (Bootstrap marks it .active) */
+    .the-default-nav .navbar-nav > li.active, .the-default-nav .navbar-nav > li:has(> .nav-link.active) { background: #2d5c88; }
+    .the-default-nav .navbar-nav > li.active > a, .the-default-nav .navbar-nav > li > .nav-link.active { color: #fff !important; opacity: 1; }
+  }
+
+  /* top bar: stay fully opaque on hover */
+  #top-bar a:hover, #top-bar a:focus { opacity: 1 !important; }
+  #top-bar a.phone:hover, #top-bar a.phone:focus { color: #cfd9ee; }
+
+  /* sidebar category list */
+  .sidebar .list-group-item, .sidebar .list-group-item a, .sidebar a.list-group-item { color: #2d5c88; }
+  .sidebar a.list-group-item:hover, .sidebar a.list-group-item:focus,
+  .sidebar .list-group-item a:hover, .sidebar .list-group-item a:focus { color: #1c3669; text-decoration: underline; }
+
+  /* pagination */
+  .pagination .page-link { color: #2d5c88; }
+  .pagination .page-link:hover, .pagination .page-link:focus { color: #fff; background-color: #2d5c88; border-color: #2d5c88; text-decoration: none; }
+  .pagination .active > .page-link, .pagination .page-link.active { color: #fff; background-color: #1c3669; border-color: #1c3669; }
+
+  /* copyright bar links */
+  #colophon a { color: #fff; text-decoration: underline; }
+  #colophon a:hover, #colophon a:focus { color: #cfd9ee; }
+
+  /* slider dots: brand navy for the current slide instead of the plugin's pink */
+  .sy-box .sy-pager li.sy-active a { background-color: #1c3669 !important; }
+  .sy-box .sy-pager li a:hover, .sy-box .sy-pager li a:focus { background-color: #2d5c88 !important; opacity: 1 !important; }
+
+  /* buttons and tag pills keep their own text colour on hover */
+  #page-wrap a.btn:not(.cg-btn-outline):hover, #page-wrap a.btn:not(.cg-btn-outline):focus,
+  #page-wrap a.button:hover, #page-wrap a.button:focus { color: #fff !important; text-decoration: none; }
+  .cg-blog-grid .content-item-cats li a:hover,
+  .cg-blog-grid .content-item-cats li a:focus { color: #fff !important; background: #1c3669; text-decoration: none !important; }

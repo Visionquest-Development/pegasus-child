@@ -68,6 +68,21 @@
 						</div>
 						<h5 style="color: #1c3669; text-align: center;"><strong><img class="alignnone wp-image-4822 size-full" src="//cadence-group.com/wp-content/uploads/2020/04/home-info-graph.png" alt="cadence group infographic library acquisition research communication training compliance architecture sustainability documents records web collaboration km user support" width="300" height="213" /></strong></h5>
 						<h5 style="color: #1c3669; text-align: center;"><strong> acquire &gt; organize &gt; disseminate</strong></h5>
+						<?php
+							// Clear next step above the fold (site audit): two buttons under the hero.
+							$cg_hero_contact  = pegasus_child_page_url( 'contact' );
+							$cg_hero_services = pegasus_child_page_url( 'services' );
+							if ( $cg_hero_contact || $cg_hero_services ) :
+						?>
+							<div class="cg-hero-cta">
+								<?php if ( $cg_hero_contact ) : ?>
+									<a class="btn" href="<?php echo esc_url( $cg_hero_contact ); ?>">Talk to an Expert</a>
+								<?php endif; ?>
+								<?php if ( $cg_hero_services ) : ?>
+									<a class="btn cg-btn-outline" href="<?php echo esc_url( $cg_hero_services ); ?>">Explore Services</a>
+								<?php endif; ?>
+							</div>
+						<?php endif; ?>
 					</div>
 				</div>
 			</div>
