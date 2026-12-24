@@ -43,7 +43,7 @@ if ( ! function_exists( 'rcd_home_defaults' ) ) {
 			'hero_btn2_link'   => '#furniture',
 			'hero_stat_number' => '15+',
 			'hero_stat_text'   => 'years sourcing &amp; restoring pieces with a story',
-			'hero_image'       => $img . 'rcd-hero-dual-island-luxury-kitchen.jpg',
+			'hero_image'       => $img . 'rcd-hero-french-country-dining-room-toile-mural.jpg',
 
 			// Brand statement.
 			'brand_statement'  => "At Rene Catherine Design, we don't just design interiors — we curate experiences and breathe new life into spaces and structures. True luxury lies in the details.",

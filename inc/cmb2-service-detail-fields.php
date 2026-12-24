@@ -407,25 +407,25 @@ if ( ! function_exists( 'rcd_service_cards_defaults' ) ) {
 			'bespoke' => array(
 				'included' => array(
 					array( 'title' => 'Full-Home Transformations', 'anchor' => 'selected-interiors', 'image' => $img . 'rcd-card-bespoke-full-home-transformations.jpg' ),
-					array( 'title' => 'Single-Room Styling',       'anchor' => 'selected-interiors', 'image' => $img . 'rcd-card-bespoke-single-room-styling.jpg' ),
+					array( 'title' => 'Single-Room Styling',       'anchor' => 'selected-interiors', 'image' => $img . 'rcd-card-bespoke-styled-entry-bench.jpg' ),
 					array( 'title' => 'Color &amp; Material Palettes', 'anchor' => 'selected-interiors', 'image' => $img . 'rcd-card-bespoke-color-material-palettes.jpg' ),
 				),
 				'featured' => array(
 					array( 'title' => 'Buckhead Living Room',   'anchor' => 'selected-interiors', 'image' => $img . 'rcd-card-bespoke-buckhead-living-room.jpg' ),
-					array( 'title' => 'Decatur Dining',         'anchor' => 'selected-interiors', 'image' => $img . 'rcd-card-bespoke-decatur-dining.jpg' ),
+					array( 'title' => 'Decatur Dining',         'anchor' => 'selected-interiors', 'image' => $img . 'rcd-card-bespoke-dining-room-toile-mural.jpg' ),
 					array( 'title' => 'Marietta Primary Suite', 'anchor' => 'selected-interiors', 'image' => $img . 'rcd-card-bespoke-marietta-primary-suite.jpg' ),
 					array( 'title' => 'Midtown Loft',           'anchor' => 'selected-interiors', 'image' => $img . 'rcd-card-bespoke-midtown-loft.jpg' ),
 				),
 			),
 			'restoration' => array(
 				'included' => array(
-					array( 'title' => 'Furniture Restoration',   'anchor' => '', 'image' => $img . 'rcd-card-restoration-furniture-restoration.jpg' ),
+					array( 'title' => 'Furniture Restoration',   'anchor' => '', 'image' => $img . 'rcd-card-restoration-carved-oak-cabinet-detail.jpg' ),
 					array( 'title' => 'Architectural Revivals',  'anchor' => '', 'image' => $img . 'rcd-card-restoration-architectural-revivals.jpg' ),
-					array( 'title' => 'Sourcing &amp; Procurement', 'anchor' => '', 'image' => $img . 'rcd-card-restoration-sourcing-procurement.jpg' ),
+					array( 'title' => 'Sourcing &amp; Procurement', 'anchor' => '', 'image' => $img . 'rcd-card-restoration-sourced-carved-sideboard-styled.jpg' ),
 				),
 				'featured' => array(
-					array( 'title' => 'Walnut Credenza',       'anchor' => '', 'image' => $img . 'rcd-card-restoration-walnut-credenza.jpg' ),
-					array( 'title' => 'Carved Oak Armoire',    'anchor' => '', 'image' => $img . 'rcd-card-restoration-carved-oak-armoire.jpg' ),
+					array( 'title' => 'Carved Sideboard',      'anchor' => '', 'image' => $img . 'rcd-card-restoration-carved-sideboard.jpg' ),
+					array( 'title' => 'Carved Oak Armoire',    'anchor' => '', 'image' => $img . 'rcd-card-restoration-carved-oak-armoire-styled.jpg' ),
 					array( 'title' => 'Brass &amp; Cane Bar Cart', 'anchor' => '', 'image' => $img . 'rcd-card-restoration-brass-cane-bar-cart.jpg' ),
 					array( 'title' => 'Marble-Top Console',    'anchor' => '', 'image' => $img . 'rcd-card-restoration-marble-top-console.jpg' ),
 				),
@@ -434,11 +434,11 @@ if ( ! function_exists( 'rcd_service_cards_defaults' ) ) {
 				'included' => array(
 					array( 'title' => '3D Spatial Models',      'anchor' => 'spatial-renderings', 'image' => $img . 'rcd-card-technical-3d-spatial-models.jpg' ),
 					array( 'title' => 'Itemized Source Lists',  'anchor' => 'spatial-renderings', 'image' => $img . 'rcd-card-technical-itemized-source-lists.jpg' ),
-					array( 'title' => 'Renderings &amp; Walkthroughs', 'anchor' => 'spatial-renderings', 'image' => $img . 'rcd-card-technical-renderings-walkthroughs.jpg' ),
+					array( 'title' => 'Renderings &amp; Walkthroughs', 'anchor' => 'spatial-renderings', 'image' => $img . 'rcd-card-technical-dining-room-rendering.jpg' ),
 				),
 				'featured' => array(
 					array( 'title' => 'Full-Home 3D Model',     'anchor' => 'spatial-renderings', 'image' => $img . 'rcd-card-technical-full-home-3d-model.jpg' ),
-					array( 'title' => 'Kitchen Rendering',      'anchor' => 'spatial-renderings', 'image' => $img . 'rcd-card-technical-kitchen-rendering.jpg' ),
+					array( 'title' => 'Kitchen Rendering',      'anchor' => 'spatial-renderings', 'image' => $img . 'rcd-card-technical-dual-island-kitchen-rendering.jpg' ),
 					array( 'title' => 'Primary Suite Model',    'anchor' => 'spatial-renderings', 'image' => $img . 'rcd-card-technical-primary-suite-model.jpg' ),
 					array( 'title' => 'Sourcing Breakdown',     'anchor' => 'spatial-renderings', 'image' => $img . 'rcd-card-technical-sourcing-breakdown.jpg' ),
 				),
